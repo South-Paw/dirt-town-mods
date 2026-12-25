@@ -245,6 +245,7 @@ radius = 0.9229                              # [wheels] radius
 width = 0.66                                 # [wheels] width
 tyre_freq = 2.5                              # [wheels] tyre_freq
 tyre_damping = 0.6                           # [wheels] tyre_damping
+ride_damping = 0.6                           # [wheels] ride_damping
 rim_radius = 0.3175                          # [wheels] rim_radius
 friction = 1.0                               # [wheels] friction
 wear = 4                                     # [wheels] wear
@@ -471,7 +472,7 @@ park = "park.value"
 rimpull = 243000                             # [drive] rimpull
 rise_s = 0.5                                 # [drive] rise_s
 brake_rise_s = 0.1                           # [drive] brake_rise_s
-climb_boost = 3.0                            # [drive] climb_boost
+climb_boost = 6.0                            # [drive] climb_boost
 top_speed = 14.0                             # [drive] top_speed
 engine_brake = 0                             # [drive] engine_brake
 engine_drag = 62500                          # [drive] engine_drag
@@ -498,12 +499,64 @@ unseated = "brake"
 outlet = "outlet.value"
 takes = ["trailer", "bale_trailer", "forward_station", "wheeled_crusher", "screener"]
 
-# The game's one [[recovery]] point, the hitch pin's jaw on the counterweight, a hook passing across it and its eye the
-# model's (the owner, 2026-11-11). The front's hook points are what the bracket pins, the attachment's own.
+# The game's [[recovery]] points, each the model's own: the hitch pin's jaw on the counterweight, a hook passing across
+# it (the owner, 2026-11-11); the U lugs on the front frame's sides and on the front axle's pads; and a keyhole through
+# each of the bracket's side columns under its bar, a hook point only while nothing is pinned there, as any point on a
+# bracket's own body is (the owner, 2026-12-16). The places are the game's, in the item's frame.
 [[recovery]]
 body = "rear"
 side = "rear"
 at = [0.0, -0.2695, -2.9612]
+through = [1.0, 0.0, 0.0]
+drawn = false
+
+[[recovery]]
+body = "front"
+side = "left"
+at = [0.5777, -0.2948, 1.3977]
+face = [0.898, 0.03, -0.439]
+through = [0.0, 1.0, 0.0]
+drawn = false
+
+[[recovery]]
+body = "front"
+side = "right"
+at = [-0.5777, -0.2948, 1.3977]
+face = [-0.898, 0.03, -0.439]
+through = [0.0, 1.0, 0.0]
+drawn = false
+
+[[recovery]]
+body = "front"
+side = "left"
+name = "left axle eye"
+at = [0.5528, -0.1749, 2.6675]
+face = [0.0, 1.0, 0.0]
+through = [1.0, 0.0, 0.0]
+drawn = false
+
+[[recovery]]
+body = "front"
+side = "right"
+name = "right axle eye"
+at = [-0.5528, -0.1749, 2.6675]
+face = [0.0, 1.0, 0.0]
+through = [1.0, 0.0, 0.0]
+drawn = false
+
+[[recovery]]
+body = "bracket"
+side = "left"
+name = "left bracket hole"
+at = [0.4081, 1.3252, 5.048461]
+through = [1.0, 0.0, 0.0]
+drawn = false
+
+[[recovery]]
+body = "bracket"
+side = "right"
+name = "right bracket hole"
+at = [-0.4081, 1.3252, 5.048461]
 through = [1.0, 0.0, 0.0]
 drawn = false
 

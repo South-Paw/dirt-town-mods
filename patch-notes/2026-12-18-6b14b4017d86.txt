@@ -1,0 +1,40 @@
+*Excavator*
+
+* The bucket curls at its old speed again. The last build made it a fifth slower.
+* The pump whine that the last build added is removed after players found it too loud. The excavator sounds as it did before.
+* New: Pump speed and Pump force sliders in the Advanced settings, for players who want the faster or the heavier machine back.
+* Dig assist is renamed Anti-lift assist.
+* On a gamepad the tiltrotator tilts twice as fast and turns a fifth faster.
+* On a gamepad the arm and the swing ease in and out as they do on the keys, instead of starting and stopping at once.
+* New gamepad layout: joystick, LB digs. You steer with the stick, and while you hold LB both sticks dig: the left one works the arm and the swing, the right one the boom and the bucket.
+* The drawn track belts stay on their wheels when a tracked machine rolls over. They used to come off.
+
+*Vehicles*
+
+* The loader and the hauler climb slopes 30 to 50 percent faster. Their speed on level ground is unchanged.
+* The loader, the hauler and the truck bounce less on their tyres.
+* Dirt or snow piled beside a parked machine no longer gets under it and lifts or tips it.
+* The large loader has six new hook points on its front: lugs on the frame's sides and the axle pads, and a keyhole in each bracket column while no attachment is pinned.
+* The hauler has a hook lug on each side of its articulation.
+* A chain end left hanging from a raised hook point is drawn with its hook hanging from the chain.
+* On foot you stop at a pond's edge. The wet ground there used to slide you on into the water.
+
+*World*
+
+* Dirt and sand that reach a resting rock run over it. Before, they stacked up against it, which let a pile grow into a tower.
+* Clumps of dirt and clay no longer flicker dark.
+* A ground cell with an absurd value no longer spreads into the ground around it.
+
+*Graphics*
+
+* A zoomed-in camera draws far trees and machines in full detail. A long zoom used to show their simplified far copies.
+
+*Mods*
+
+* A mod attachment can now have its own bodies, rams and controls, worked from its carrier's seat, on both the hook mount and the excavator's pin mount.
+* The rock claw is a new example item in the zip, the third in the crawler excavator mod.
+* The loading card for mod pictures says what it is doing. It used to show "mod pictures 1 of 1" over empty boxes for up to 14 seconds.
+
+*Windows*
+
+* The Windows game is now signed.

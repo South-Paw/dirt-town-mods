@@ -293,7 +293,7 @@ name = "bucket_ram"
 joint = "bucket"
 pump = "pump"
 ask = "bucket.value"
-rate_deg = 47.9852153                        # [arm] bucket_rate, 0.8375 rad/s
+rate_deg = 57.5822584                        # [arm] bucket_rate, 1.005 rad/s
 force = 191700                               # [arm] bucket_force
 lever = 1.7176                               # [bucket] lip_z
 inertia = 47.99101                           # [coupler] mass x drop^2, 290 x 0.4068^2
@@ -944,8 +944,7 @@ sample_gain = 1.57
 sample_load_db = 3.0
 start = { file = "excavator_start.wav", gain = 1.6, fade_s = 0.5 }   # [tools.excavator] start, start_gain and start_fade_s, played whole in place of the starter
 
-# The relief valve's hiss off the pump's stall, and no whine: the game's excavator's whine follows its rams' pressure,
-# which a `[[pump]]` does not export, so the item has none (notes/mods/examples.md).
+# The relief valve's hiss off the pump's stall, and no whine: the game's excavator plays none.
 [[pump_voice]]
 pump = "pump"
 whine = false
