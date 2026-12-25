@@ -163,7 +163,7 @@ pad = "d-pad left"
 stick = "left button 2"
 
 # The pin hitch's two, as the hauler item's: the rear outlets' spool a coupled tipper works off, the game's hidden Rear
-# hydraulics row's keys, and the wheeled seats' Attachment press, which couples or sets down a trailer.
+# hydraulics row's keys, and the wheeled seats' Hitch press, which couples or sets down a trailer.
 [[control]]
 name = "outlet"
 label = "Rear hydraulics"
@@ -173,7 +173,7 @@ key = "O / I"
 
 [[control]]
 name = "attach"
-label = "Attachment"
+label = "Hitch"
 kind = "press"
 key = "T"
 pad = "B"
@@ -218,7 +218,7 @@ shift_up_frac = 0.95
 shift_down_idle = 1.5
 engine_inertia = 0.6
 
-# The pin in the rear receiver, [tow] hitch on the chassis box's centre: a trailer's eye couples to it on the Attachment
+# The pin in the rear receiver, [tow] hitch on the chassis box's centre: a trailer's eye couples to it on the Hitch
 # press, it takes what the game truck's pin takes, and the trailer is braked with the rear axle whoever sits
 # (Truck::preStep), the road drive's brake.
 [[hitch]]
@@ -238,8 +238,8 @@ takes = ["trailer", "bale_trailer", "forward_station"]
 [winch]
 mount = [0.0, -0.025, 2.875]
 rated = 73000
-rate = 0.24
-free_rate = 1.35
+rate = 0.48
+free_rate = 2.7
 slack_n = 2000
 spool_n = 30
 max_length = 25

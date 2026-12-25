@@ -387,7 +387,7 @@ pad = "A"
 stick = "right button 4"
 
 # The pin hitch's two, as the hauler and truck items': the rear outlets' spool a coupled tipper works off, the game's
-# hidden Rear hydraulics row's keys, and the wheeled seats' Attachment press (`machines.attachment`), on which the game's
+# hidden Rear hydraulics row's keys, and the wheeled seats' Hitch press (`machines.attachment`), on which the game's
 # large loader couples or sets down a trailer, beside the Attachment lock the bracket is worked on.
 [[control]]
 name = "outlet"
@@ -398,7 +398,7 @@ key = "O / I"
 
 [[control]]
 name = "attach"
-label = "Attachment"
+label = "Hitch"
 kind = "press"
 key = "T"
 pad = "B"
@@ -483,7 +483,7 @@ gear_ratios = [6.75, 3.37, 1.81, 1.1]        # [drive] gear_ratios
 reverse_ratios = [-1.1]                      # [drive] reverse_ratios
 differential_ratio = 25                      # [drive] differential_ratio
 
-# The pin hitch on the counterweight, the game's [tow]: a trailer's eye couples to it on the Attachment press, it takes
+# The pin hitch on the counterweight, the game's [tow]: a trailer's eye couples to it on the Hitch press, it takes
 # all five that the game's large loader's pin takes (World::hitches), a tipper's ram works off the Rear hydraulics, and the
 # trailer is braked with the rear wheels' brake whoever sits, the wheel drive's (Loader::preStep's `wheels[2].brake`).
 [[hitch]]

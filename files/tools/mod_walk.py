@@ -21,13 +21,14 @@ body whose `[[body]] part` is the part itself or the nearest part it hangs from 
 it on, a `[[posed]]`, `[[rigid_axle]]` or `[[beam]]` row's frame's body (a `{ tailgate }` frame's being its container's)
 or a `[[road_wheel]]`'s hub's; one hanging from a gimbal axis's `part` first rides that joint's child body; one under
 none rides the first body. What the rig poses between two parts gets no surface: every `[[cylinder]]`'s base, end,
-barrel and shaft, every `[[pinned_ram]]`'s barrel, rod and sleeve, a `[[chain]]`'s link and what hangs from them, and
-the part the hoses are drawn as. What `[model] leave_out` keeps from being drawn gets none either, as
-`ModelRig::draws` reads it: each part a prefix begins and what hangs from it, but a part a body, a gimbal axis or the
-seat draws. `--skip REGEX` leaves out every part whose name, or the name of a part it hangs from,
-the regex finds, a cab's inside, say; `--drawn BODY` holds that body's hulls to its drawn shape rather than standing
-them plumb down to its lowest point, for a body that turns far from rest, a bucket or a boom. Both apply to every item of
-the mod, `--drawn` to each item that has a body of that name, and a `--drawn` name no item has is refused. Before
+barrel and shaft, every `[[pinned_ram]]`'s barrel, rod and sleeve, every `[[rocker_link]]`'s rocker and link, a
+`[[chain]]`'s link and what hangs from them, and the part the hoses are drawn as. What `[model] leave_out` and
+`leave_out_named` keep from being drawn gets none either, as `ModelRig::draws` reads them: each part a prefix begins or
+a name names and what hangs from it, but a part a body, a gimbal axis or the seat draws. `--skip REGEX` leaves out
+every part whose name, or the name of a part it hangs from, the regex finds, a cab's inside, say; `--drawn BODY` holds
+that body's hulls to its drawn shape rather than standing them plumb down to its lowest point, for a body that turns
+far from rest, a bucket or a boom. Both apply to every item of the mod, `--drawn` to each item that has a body of that
+name, and a `--drawn` name no item has is refused. Before
 anything is written the result is checked against the caps of the game's reader a model can exceed, the hulls, the
 points and the bytes of the file, a hull's reach from its body's origin and its points, each refusal saying what to do.
 
@@ -612,13 +613,15 @@ def model_frame(model):
 
 
 def rig_skips(rig, names):
-    """The parts the rig poses between two others: each cylinder's four, each pinned ram's three, the hoses' segment and
-    each chain's link."""
+    """The parts the rig poses between two others: each cylinder's four, each pinned ram's three, each rocker and its
+    link, the hoses' segment and each chain's link."""
     out = set()
     for row in rig.get("cylinder", []):
         out |= {row.get(k) for k in ("base", "end", "barrel", "shaft")}
     for row in rig.get("pinned_ram", []):
         out |= {row[k] for k in ("barrel", "rod", "sleeve") if k in row}
+    for row in rig.get("rocker_link", []):
+        out |= {row.get("rocker"), row.get("link")}
     out |= {row.get("part") for row in rig.get("chain", [])}
     if rig.get("hose"):
         out.add(rig.get("hoses", {}).get("segment", "hose_segment"))
@@ -687,15 +690,17 @@ def part_bodies(item, parts, rig):
 
 
 def left_out(item, model, parts):
-    """The parts `[model] leave_out` keeps from being drawn, as `ModelRig::draws` keeps them: each part a prefix begins
-    and what hangs from it, but a part a body, a gimbal axis or the seat draws, which stands where its row puts it."""
+    """The parts `[model] leave_out` and `leave_out_named` keep from being drawn, as `ModelRig::draws` keeps them: each
+    part a prefix begins or a name names and what hangs from it, but a part a body, a gimbal axis or the seat draws,
+    which stands where its row puts it."""
     prefixes = model.get("leave_out", [])
+    named = set(model.get("leave_out_named", []))
     nodes = {b["part"] for b in item.get("body", []) if "part" in b}
     nodes |= {a["part"] for j in item.get("joint", []) for a in j.get("axes", []) if "part" in a}
     nodes |= {s["part"] for s in item.get("seat", []) if "part" in s}
     gone = []
     for name, parent, _ in parts:
-        gone.append(any(name.startswith(p) for p in prefixes) or (parent >= 0 and gone[parent] and name not in nodes))
+        gone.append(any(name.startswith(p) for p in prefixes) or name in named or (parent >= 0 and gone[parent] and name not in nodes))
     return gone
 
 

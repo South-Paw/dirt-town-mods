@@ -346,7 +346,7 @@ key = "O / I"
 
 [[control]]
 name = "attach"
-label = "Attachment"
+label = "Hitch"
 kind = "press"
 key = "T"
 pad = "B"
@@ -387,7 +387,7 @@ reverse_ratios = [-1.1]
 differential_ratio = 25
 
 # The pin hitch on the trailer frame's tail, [tow] hitch [0, -0.25, -2.145] on the frame's origin at -4.275: a trailer's
-# eye couples to it on the Attachment press, takes what the game's hauler's pin takes, the wheeled crusher and the
+# eye couples to it on the Hitch press, takes what the game's hauler's pin takes, the wheeled crusher and the
 # screener with the truck's three, is worked off the Rear hydraulics and braked with the tandem whoever sits
 # (Hauler::preStep).
 [[hitch]]
@@ -573,7 +573,7 @@ plate_decay_s = 0.6
 plate_cover_m = 0.08
 land_full_kg_s = 150
 plate_delay_s = 0.45
-bed_sounds = { sand = "sand_bed", gravel = "rockmix_bed", roadmix = "rockmix_bed", moraine = "rockmix_bed", rusty_ore = "rockmix_bed", blue_ore_2 = "rockmix_bed", rusty_ore_2 = "rockmix_bed", quartz_gravel = "rockmix_bed" }
+bed_sounds = { sand = "sand_bed", gravel = "rockmix_bed", moraine = "rockmix_bed", rusty_ore = "rockmix_bed", blue_ore_2 = "rockmix_bed", rusty_ore_2 = "rockmix_bed", quartz_gravel = "rockmix_bed" }
 klonk_pitch = 0.2
 bang_from = 0.2
 bang_hard = 1.5

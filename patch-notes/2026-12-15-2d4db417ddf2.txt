@@ -1,0 +1,56 @@
+*Saves*
+
+* Takes recorded on earlier builds no longer play.
+
+*Vehicles*
+
+* You are no longer limited to one of each machine. Order as many of a kind as you like, until the site holds 20 vehicles and trailers.
+* A delivery costs $200 while the site holds up to 8 vehicles, then more for each one after that, up to $1 000 for the 20th.
+* In multiplayer anyone can bring over or send back any machine. An owner who is in the game gets a prompt to let it go or keep it, and it goes through after 30 seconds unanswered.
+* A dirt bike is free to have delivered or recovered, and dirt bikes and snowmobiles do not count toward the 20.
+* Call the bike only calls a bike you have. It no longer orders a new one.
+* Each machine keeps its own paint job. A new one arrives in the colours you last painted that kind, and repainting one no longer repaints the others.
+* The station's sheet opens on ON SITE.
+
+*Mods*
+
+* The crawler excavator is the fifth example mod in the zip.
+* New: publish a save on the Steam Workshop as a world. You are asked before it goes up, its picture is the site seen from straight above, and a player who subscribes plays a copy in a new save slot, with achievements off.
+* The game takes every mod's picture itself, for the Workshop and the station's card. A mod's own picture file is no longer used.
+* A mod's machine pays the same delivery and recovery fees as the game's machines.
+* Loaded mods no longer turn achievements off.
+* Changing the camera for one mod machine in Controls no longer changes it for other mods and the trucks.
+
+*Machines*
+
+* Tracks are drawn moving with the ground. The Bandvagn's belts and road wheels, the snowmobile's belt and the dozer's, excavator's and track feeder's chains bend over bumps and sag between their wheels. This changes how they look, not how they drive.
+* A Bandvagn track spinning fast no longer throws its belt over its front wheel.
+* Lean was hidden in release builds, so nobody could lean the dirt bike or the snowmobile. It is on the Controls page now, with Rear hydraulics and the hooklift tipper's Tailgate lock.
+* The trucks' Arm and Slide levers moved to the right hand, and the hooklift's Arm lock is a control of its own.
+* The truck's winch pulls and pays out twice as fast.
+* The hooklift's beds grip the ground. A pushed bed stops when the push does, where it used to slide on as if floating.
+* Yanking a chain tight round a tree pulls the tree over. The jolt used to be lost.
+* The dirt bike has a two-stroke pipe.
+* The controls card shows the keys of what you are holding, joysticks or keyboard.
+
+*World*
+
+* Grass grows back three times slower by default, so roads stay bare while you build them.
+* Dirt roads and paths are gravel. The separate road mix material is gone, and saves that had it read it as gravel.
+* Ground that runs out of room for more layers now merges away its least valuable one, such as duff, instead of its thinnest. Ore and gravel stop disappearing that way.
+* A camera past the map's edge is no longer thrown up into the air, and the grass there is drawn.
+* Old Valley saves get the fixed Sand beach job.
+* A timelapse shows the rain.
+
+*Performance*
+
+* The load-out's conveyor belts no longer slow the game down while they run.
+* Sites with many machines standing on them run faster.
+
+*Steam*
+
+* Achievements and stats should now reach Steam under Proton.
+
+*Multiplayer*
+
+* This build cannot join games on the default branch.

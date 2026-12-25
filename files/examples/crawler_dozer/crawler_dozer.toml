@@ -327,7 +327,7 @@ key = "M"
 
 [[control]]
 name = "attach"
-label = "Attachment"
+label = "Hitch"
 kind = "press"
 key = "T"
 
