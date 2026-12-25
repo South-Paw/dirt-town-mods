@@ -1,11 +1,12 @@
 # dirt-town-mods
 
-👷‍♂️ Unofficial repository for tracking official dirt town mods examples from the Dirt Town discord
+👷‍♂️ Unofficial repository for tracking official `dirt-town-mods` zips from the Dirt Town discord
 
 ## Releases
 
 | Build          | Branch     | Date       |
 | -------------- | ---------- | ---------- |
+| `b9b1e6c63227` | `staging5` | 2026-12-26 |
 | `778e4f870e24` | `staging4` | 2026-12-24 |
 | `c0b48cb517ec` | `staging4` | 2026-12-23 |
 | `8bc760ee0dcf` | `staging3` | 2026-12-20 |

@@ -1,0 +1,18 @@
+*Dirt*
+
+* New: Big grains for big mods. When a lot of loose dirt is moving at once, a cut now gives grains of twice the diameter, eight litres each, in place of eight small ones. They start to appear from 15,000 loose grains awake, and from 20,000 every new grain is big. Before, every grain was the small size however much was moving, so a very wide blade could have 200,000 of them in front of it; the same push is now about 30,000.
+* The compactor's vibration packs the ground twice as fast as before.
+* Bared ground now grows back by its slope: fully up to 42 degrees, thinner up to 62 degrees, and not at all on steeper ground. Before, it grew back the same however steep it stood.
+
+*Controls*
+
+* New: Direction selector, a setting. With it on, gas always drives and brake always brakes, and the new Forward / reverse control picks the direction. With it off, driving is as before.
+* Gamepad, loader and dozer: the right stick now works the arm, bucket or blade directly, and holding LB makes it look around. Before, the right stick looked around and you held LB to work the arm. If you have played before, you stay on the old layout, which is the Hold LB preset on the Controls page; new players get the new one.
+
+*Mods*
+
+* The example mods zip: wheel_loader and crawler_dozer keep the hold LB layout for their arm and blade on a gamepad, and the manual says how a mod's control takes the right stick.
+
+*Multiplayer*
+
+* Everyone in a session needs this build: it does not join the default branch's build or the staging4 build before it. Saves go both ways.
