@@ -27,7 +27,9 @@ local STANDING = 0.5
 -- A full lever's rate under this, degrees a second, is read as this (0.05 rad/s).
 local RATE_FLOOR = 2.8647889757
 -- A wiggle's turn finds the fastest the bucket went the old way within this, seconds, of up to TURN_N ticks
--- (TurnRing::kTurnS and kN), and a rate within this share of its full lever's rate of nought keeps the last way it moved.
+-- (TurnRing::kTurnS and kN), and a rate within this share of its full lever's rate of nought keeps the last way it moved
+-- and is rest of no way to a stop, so a watching game's ram at its stop, its rate the streamed angles' noise, starts off it
+-- rather than turning back (TickRate::stopped's rest).
 local TURN_S = 0.4
 local TURN_N = 24
 local STILL = 0.02
@@ -65,7 +67,7 @@ end
 
 function render(dt: number)
 	-- Each ram's rate a tick off its stroke, and the hardest stop among them over its full lever's rate: a stop rings
-	-- the arm on its pins, a start does not. A watching game whose stream held this tick starts the rates again, so the
+	-- the arm on its pins, a start does not, a rate within STILL of its full rate being rest. A watching game whose stream held this tick starts the rates again, so the
 	-- next sample's jump is not heard as a stop.
 	local held = machine.stream_held()
 	local stop = 0
@@ -80,9 +82,13 @@ function render(dt: number)
 			r[4], r[3], r[2] = r[3], r[2], r[1]
 			r[1] = if seen[i] then (at - was[i]) / dt else 0
 			was[i], seen[i] = at, true
-			local slowed = math.abs(r[1]) < math.abs(r[4]) or r[1] * r[4] < 0
+			local full = math.max(RATE_FLOOR, ram:rate())
+			local rest = STILL * full
+			local now = if math.abs(r[1]) > rest then r[1] else 0
+			local before = if math.abs(r[4]) > rest then r[4] else 0
+			local slowed = math.abs(now) < math.abs(before) or now * before < 0
 			if slowed then
-				stop = math.max(stop, math.abs(r[1] - r[4]) / math.max(RATE_FLOOR, ram:rate()))
+				stop = math.max(stop, math.abs(r[1] - r[4]) / full)
 			end
 		end
 	end

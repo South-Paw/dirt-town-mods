@@ -274,30 +274,30 @@ force = 131440                               # [arm] boom_force
 lever = 5.9985                               # [arm] boom_length
 inertia = 69925.024                          # 1330 x 5.9985^2 / 3 + (885 + 325 + 290) x 5.9985^2
 hung_reach = 5.9985                          # [arm] boom_length, where the game's carries the pinned bucket and its load
-rise_s = 0.15                                # [arm] rise_s, the spool
+rise_s = 0.25                                # [arm] rise_s, the spool
 
 [[ram]]
 name = "stick_ram"
 joint = "stick"
 pump = "pump"
 ask = "arm.value"
-rate_deg = 25.6685092                        # [arm] stick_rate, 0.448 rad/s
+rate_deg = 32.0856365                        # [arm] stick_rate, 0.56 rad/s
 force = 97648                                # [arm] stick_force
 lever = 4.6936                               # [arm] stick_length + [bucket] lip_z, 2.976 + 1.7176
 inertia = 6140.5594                          # (885 + 325) x 2.976^2 / 3 + 290 x 2.976^2
 hung_reach = 2.976                           # [arm] stick_length, where the game's carries the pinned bucket and its load
-rise_s = 0.15                                # [arm] rise_s, the spool
+rise_s = 0.25                                # [arm] rise_s, the spool
 
 [[ram]]
 name = "bucket_ram"
 joint = "bucket"
 pump = "pump"
 ask = "bucket.value"
-rate_deg = 57.5822584                        # [arm] bucket_rate, 1.005 rad/s
+rate_deg = 47.9852153                        # [arm] bucket_rate, 0.8375 rad/s
 force = 191700                               # [arm] bucket_force
 lever = 1.7176                               # [bucket] lip_z
 inertia = 47.99101                           # [coupler] mass x drop^2, 290 x 0.4068^2
-rise_s = 0.15                                # [arm] rise_s, the spool
+rise_s = 0.25                                # [arm] rise_s, the spool
 
 # The swing: let go it coasts at its rating and, once the house rests, the swing brake holds it at [arm] slew_brake.
 [[ram]]
@@ -306,7 +306,7 @@ joint = "slew"
 pump = "pump"
 ask = "swing.value"
 rate_deg = 38.7462709                        # [arm] slew_rate, 0.67625 rad/s
-relief = 373957.5                            # [arm] slew_torque
+relief = 249305                              # [arm] slew_torque
 inertia = 594782.5                           # (13700 + 1330 + 885 + 325 + 290) x 5.9985^2
 hung_reach = 5.9985                          # [arm] boom_length, where the game's carries the pinned bucket and its load
 brake = 2000000                              # [arm] slew_brake
@@ -321,7 +321,7 @@ rate_deg = 51.5662016                        # [arm] thumb_rate, 0.9 rad/s
 force = 61000                                # [arm] thumb_force
 lever = 2.26                                 # [arm] thumb_length
 inertia = 553.32333                          # 325 x 2.26^2 / 3
-rise_s = 0.15                                # [arm] rise_s, the spool
+rise_s = 0.25                                # [arm] rise_s, the spool
 own_flow = true                              # the thumb draws beside [arm] pump_power, not from it
 yields = true                                # let go, its column follows the rod, as Excavator::driveRams follows the thumb's
 grip_hold_deg = 5                            # [arm] thumb_hold_deg, the hold let go on what it grips
@@ -368,8 +368,8 @@ name = "pump"
 engine = "engine"
 drive = "drive"
 relief_load = 2.0                            # [arm] relief_load
-power = 161000                               # [arm] pump_power, W the boom's, the stick's and the bucket's rams share
-swash_s = 0.15                               # [arm] pump_s
+power = 110000                               # [arm] pump_power, W the boom's, the stick's and the bucket's rams share
+swash_s = 0.3                                # [arm] pump_s
 
 # The travel gear is the motors' speed, the levers' stroke, relief and power whole, as the game's is.
 [[hydrostatic_drive]]
@@ -941,10 +941,11 @@ gain = 0.25                            # [excavator], the dozer's C7.1 model on 
 load_lift = 0.45
 samples = [{ file = "engine_excavator_1.wav", rpm = 1000 }, { file = "engine_excavator_2.wav", rpm = 1473, at_rpm = 1500 }, { file = "engine_excavator_3.wav", rpm = 1745 }]
 sample_gain = 1.57
-sample_load_db = 0.0
+sample_load_db = 3.0
 start = { file = "excavator_start.wav", gain = 1.6, fade_s = 0.5 }   # [tools.excavator] start, start_gain and start_fade_s, played whole in place of the starter
 
-# The relief valve's hiss off the pump's stall, and no whine: the game's excavator plays none.
+# The relief valve's hiss off the pump's stall, and no whine: the game's excavator's whine follows its rams' pressure,
+# which a `[[pump]]` does not export, so the item has none (notes/mods/examples.md).
 [[pump_voice]]
 pump = "pump"
 whine = false

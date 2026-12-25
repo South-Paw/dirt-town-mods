@@ -1,0 +1,37 @@
+*Excavator*
+
+* The hydraulics are slower and weaker again after the feedback thread, where the machine felt weightless and snappy. The swing has a third less force, the bucket curls a fifth slower, the levers take longer to open, and the pumps have about a third less power, so the arm slows when several rams work at once.
+* The stick moves a quarter faster.
+* New: Dig assist. When a cut is too deep and starts lifting the machine, the boom eases up on its own so the bucket rides out, instead of the front lifting and the rear sinking.
+* New: Stability assist. It takes the rocking out of the machine after you move the boom, which a keyboard made much worse than real levers do.
+* Both assists are in the Advanced settings, where they can be turned down or off.
+* If you changed the excavator's Advanced settings, your percentages now apply to the new figures.
+* The pump's whine follows how hard the rams are working.
+* A track lever has a small rest band, so a barely moved lever no longer creeps the machine.
+
+*Vehicles*
+
+* New: a colour wheel in the Detailing Shop. Mix any colour for $5 000 the first time and $500 for each repaint, and it is kept under YOUR COLOURS.
+* New: "Camera turns with the machine" on the Controls page, on by default. Turned off, the chase camera keeps its direction when the machine turns, and only you turn it.
+* Call the bike brings a new bike again when you own one and none of yours is free. The last build took that away.
+* The riders of the dirt bike and the snowmobile no longer jitter: the lean and a thrown rider's arms are drawn smoothly.
+* Speed ranges are one to a row again on the Controls page, each with its own keys to add and clear. Clear used to reach only the rightmost of three.
+* The forward station's settings list scrolls when it is longer than the card, instead of running off it with the SPAWN key.
+
+*Mods*
+
+* The tipping trailer is the sixth example mod in the zip. A mod can now be a trailer: it couples to any hitch, tips its bed from the carrier's rear hydraulics and carries a load behind a latched gate.
+* A mod refused for a key the game does not know now says it may be made for a newer version of the game.
+* Hydraulic speed no longer slows a mod's key controls, only its rams.
+
+*World*
+
+* Dirt that is driven on firms up sooner, so a loaded hauler's rut on a packed dirt road is about half as deep.
+
+*Performance*
+
+* Sites with many parked machines run faster.
+
+*Multiplayer*
+
+* This build cannot join games on the default branch, or on the earlier staging3 build.

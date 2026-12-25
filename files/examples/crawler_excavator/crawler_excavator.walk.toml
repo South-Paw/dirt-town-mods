@@ -5,7 +5,7 @@
 # Machine::modelBodies about its origin, fitted to the drawn part named. mesh_hash is the FNV-1a 64 of the bytes of
 # excavator.mesh the surface was fitted to; the game logs a mismatch at load.
 
-mesh_hash = "f5dcebab5b6eb93c"
+mesh_hash = "54aea1997acba4de"
 
 [[hull]]
 body = 0

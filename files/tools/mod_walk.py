@@ -21,7 +21,8 @@ body whose `[[body]] part` is the part itself or the nearest part it hangs from 
 it on, a `[[posed]]`, `[[rigid_axle]]` or `[[beam]]` row's frame's body (a `{ tailgate }` frame's being its container's)
 or a `[[road_wheel]]`'s hub's; one hanging from a gimbal axis's `part` first rides that joint's child body; one under
 none rides the first body. What the rig poses between two parts gets no surface: every `[[cylinder]]`'s base, end,
-barrel and shaft, every `[[pinned_ram]]`'s barrel, rod and sleeve, every `[[rocker_link]]`'s rocker and link, a
+barrel and shaft, every `[[pinned_ram]]`'s barrel, rod and sleeve, every `[[telescope]]`'s stages, every
+`[[rocker_link]]`'s rocker and link, a
 `[[chain]]`'s link and what hangs from them, and the part the hoses are drawn as. What `[model] leave_out` and
 `leave_out_named` keep from being drawn gets none either, as `ModelRig::draws` reads them: each part a prefix begins or
 a name names and what hangs from it, but a part a body, a gimbal axis or the seat draws. `--skip REGEX` leaves out
@@ -620,6 +621,8 @@ def rig_skips(rig, names):
         out |= {row.get(k) for k in ("base", "end", "barrel", "shaft")}
     for row in rig.get("pinned_ram", []):
         out |= {row[k] for k in ("barrel", "rod", "sleeve") if k in row}
+    for row in rig.get("telescope", []):
+        out |= set(row.get("parts", []))
     for row in rig.get("rocker_link", []):
         out |= {row.get("rocker"), row.get("link")}
     out |= {row.get("part") for row in rig.get("chain", [])}
