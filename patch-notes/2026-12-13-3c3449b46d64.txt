@@ -1,0 +1,42 @@
+*Saves*
+
+* A save written by this build cannot be opened on the default build. The default build sets it aside as a backup.
+
+*Mods*
+
+* Steam Workshop: publish and update a mod from the Mods page, and subscribing to one adds it. `[[requires]]` in mod.toml names the mods yours needs.
+* Joining a session downloads the host's mods, for that session only.
+* The Mods page has an On/Off switch per mod, Reload and each mod's file list. A mod can be 256 MB at most.
+* Attachments: an item with `[hooks]` is an attachment every bracket pins, and with `[bucket]` it scoops like the game's bucket.
+* The example zip now also contains the game's large wheel loader, with its bucket as a mod attachment.
+* New for loaders: `[bracket]` with a start tool, an oscillating axle, an articulation locked on one axis, joint start angles, yielding rams, a ram's float valve, a grade hold on the pinned edge, ram voices.
+* A mod's loader can start with the plow, flipper, forks or jib.
+* A mod machine is named by its item's name in prompts and panels, and each item gets joystick roles of its own.
+* Saves from before still load; a mod machine's save record changed in this build.
+
+*Editor and Workshop*
+
+* A large hand-made site can be hosted and published: its text is sent compressed, and the 16 MB limit is on the compressed size.
+* Holding a brush still records far fewer samples, so a site's file grows less.
+
+*Machines*
+
+* Excavator: the Gripper control closes a rock claw's jaws on the plain coupler too.
+* The wheel loader's lever card now shows the Attachment lock.
+
+*Grade sticks*
+
+* With the sticks in hand, the screen shows ROAD and PAD with the one in use in white, and the group's colour with its stick count.
+* Height mode shows ROAD and PAD the same way.
+* "Area" is now called "group" everywhere.
+
+*Controls*
+
+* A joystick's role can be picked per machine on the Controls page, for example two flight sticks in the excavator and a wheel in the others.
+* The Controls page's fixed rows say their gamepad and joystick buttons can be bound to other controls too.
+
+*On foot*
+
+* Running uphill has a new animation, with a second one for steep slopes.
+* Stepping onto and over a slope no longer jerks the feet.
+* The run jump's knee no longer snaps straight on the way down.
