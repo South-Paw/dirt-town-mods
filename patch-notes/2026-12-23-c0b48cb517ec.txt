@@ -1,0 +1,55 @@
+*Dirt bike*
+
+* New: whips and wheelies. In the air, Right / Left on the keys or the stick held across leans the bike sideways.
+* The suspension is softer, and landings and crashes are reworked.
+* The bike has new handlebars.
+
+*Trees*
+
+* A save with thousands of felled logs loaded them all awake at once, which was more than the physics could hold, so logs fell through the ground and were lost. A load now lays logs that lie on the ground asleep, and a join does the same with the host's logs.
+* A felled tree removed by a blast or by leaving the map's edge is now removed for every player in the game. Before, it could stay on the others' screens.
+* A pine pressed into a cut no longer thuds without end.
+* Before, every felled tree's crown, roots and breaks were checked against every tool each tick; now only against the tools near them, so sites with a lot of felled wood run faster.
+
+*World*
+
+* A rock pulled or pushed out of the ground leaves a socket. Before, a post of soil stayed standing where the rock had been.
+* Dirt that comes to rest on a rock's back stays loose dirt. It used to turn into a column of ground inside the rock.
+* A heap left against a parked dozer's blade settles into ground and the machine goes to rest. Before, the heap stayed hundreds of live grains that kept the dozer awake.
+* Gravel laid on dirt over Valley's rock is kept as gravel. It used to be renamed dirt.
+
+*Machines*
+
+* The excavator's tracks hang looser over their top run, as the dozer's do.
+* A wheel loader ordered in play can hitch. Before, Hitch did nothing on it and only the site's own loader could tow.
+* A wheel rig's pedal at rest no longer releases the parking brake.
+* Before, the binding loops, standing machines and a crawler's shoes cost time every tick even when nothing moved; now they cost less, on every site.
+
+*Controls*
+
+* The controls card is grouped: the machine's rows, then GRADING, each attachment under its name, and GENERAL.
+* The Controls, Settings and Mods cards keep their title and close cross at the top while you scroll. The cross used to scroll away with the rows.
+* The loader's Float has a row of its own on the Controls page, so it can be bound apart from the other machines'.
+* Gamepad: hold the action wheel's button, aim with the left stick and let go to pick.
+* Moving the mouse no longer switches the shown keys away from the gamepad you are holding.
+* The station's count shows the site's own machines as yours when you host or play alone.
+
+*Mods*
+
+* New rows for running gear: a mod composes its own wheels, frames, tracks and drivetrain from [[wheel]], [[frame]], [[track]], [[motor]], [[gear]], [[diff]], [[clutch]] and [[brake]].
+* A towed mod's controls are worked from its carrier's seat, its carrier feeds any number of its rams, it stands on any number of axle lines, and its tow eye turns up to 170 degrees.
+* The example mods zip now holds nine: running_gear, with a bogie carrier, a half-track and a quad-track, and semi_trailer, with a tractor unit and a tipping semi-trailer, are new, and tipping_trailer gains a three-axle tipper.
+* RELOAD on the Mods page now also syncs with the Workshop, and a mod you unsubscribed from last no longer stays behind.
+* Switching a mod on or off no longer reads every mod's files again.
+
+*Editor*
+
+* A crash when rewriting the history of a site with trees is fixed.
+
+*Languages*
+
+* Polish: 17 corrections by simgik.
+
+*Multiplayer*
+
+* This build plays together with the default branch, and saves go both ways.

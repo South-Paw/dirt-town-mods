@@ -377,7 +377,7 @@ key = "E / Q"
 pad = "d-pad up / d-pad down"
 stick = "right button 1 / left button 1"
 
-# Float, the game's Float row's cells (data/bindings.toml's `machines.float`): latched, read by the step script, which
+# Float, the game's Float row's cells (data/bindings.toml's `loader.float`): latched, read by the step script, which
 # floats the lift; it reads 0 while nothing that floats is pinned, as the game's loader floats the plow alone.
 [[control]]
 name = "float"
