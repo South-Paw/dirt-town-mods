@@ -1,0 +1,38 @@
+*Dirt bike*
+
+* A hit in a dip at speed dug the front wheel in and flipped the bike or threw the rider. It now rides through far more of them.
+* First gear pulls again.
+* A hard landing keeps its speed. Before, it could stop the bike dead.
+* Call the bike: a gamepad stick that drifts a little no longer cancels the call.
+
+*Machines*
+
+* The loader, the hauler and the truck bounce and nod more again, most under a full bucket: their ride damping is half of what the last build had, after your feedback.
+* Excavator: a track lifted off the ground no longer stands straight on a link caught at its sprocket, and the track chain is a little tighter than in the last build.
+* Send back now takes the attachment a machine wears with it, whoever owns the attachment. Before, another player's bucket on your excavator could be left behind.
+
+*Winch*
+
+* Put the chain away now also puts the winch line back on its drum, whether you hold its hook or look at it, hooked on or not, and with any tool in your hand. Before, it only worked on tow chains.
+
+*World*
+
+* A tree spot on the lip of a cliff no longer plants a tree. Before, a tree could stand there with its roots over the drop. Valley has 115 fewer trees.
+
+*Performance*
+
+* Hoses, felled crowns, roots, rocks, parked machines, other players' machines and loads in containers each cost less of every tick than before, found from a tester's recorded session.
+* A felled crown that kept shifting between the same few positions now comes to rest.
+* Machines' models, tyres and hoses are now prepared for drawing on several threads instead of one.
+
+*Editor*
+
+* Closing the window during a test drive goes back to the editor. Before, it quit the game. With nothing unsaved the editor says so, and a second close quits.
+
+*Mods*
+
+* The example mods zip follows the new ride damping: wheel_loader 0.3, articulated_hauler and flatbed_truck 0.15.
+
+*Multiplayer*
+
+* Everyone in a session needs this build: it does not join the default branch's build or the staging4 build before it. Saves go both ways.

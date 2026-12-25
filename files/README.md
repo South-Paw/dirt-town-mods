@@ -1089,7 +1089,7 @@ An item whose first axle is a strut axle under the root is put down with its roo
 | `suspension_freq` | 0.1 to 20 Hz | 2.0 | A strut's spring, as the bounce it gives its share of the weight. |
 | `suspension_damping` | 0 to 5 | 0.6 | Its damper, as a share of critical. |
 | `tyre_freq`, `tyre_damping` | 0.1 to 20 Hz, 0 to 5 | 2.0, 0.6 | A tyre-mounted wheel's give, its spring and damper; a strut's tyre drawn so. |
-| `ride_damping` | 0 to 2 | 0 | How much a wheel's bounce is calmed, as a share of critical: 0 none, the large loader's 0.6, the hauler's and the truck's 0.3. |
+| `ride_damping` | 0 to 2 | 0 | How much a wheel's bounce is calmed, as a share of critical: 0 none, the large loader's 0.3, the hauler's and the truck's 0.15. |
 | `rim_radius` | 0.01 m to under `radius` | 0.3 | Where a tyre's give stops. |
 | `friction` | 0.1 to 3 | 1.0 | The rubber's own grip where no soil is under it. |
 | `keyed` | 0 to 1 | 0 | How far the tread bites into the ground rather than slipping at the rubber: 0 a plain tyre, 1 a chained one, the large loader's, which grips on snow and ice. |
