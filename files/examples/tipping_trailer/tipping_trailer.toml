@@ -1,22 +1,24 @@
 # The game's tipping trailer, a 1990s Nordic tandem-axle farm tipper of the 8 t class, as a mod item, every figure the
 # game's own (data/machines/tipping_trailer.toml and trailers.toml in the game's source): its frame on four tyres on a
 # walking beam each side, coupled by any pin hitch, the game's carriers' and every [[hitch]] item's, braked by its
-# carrier while coupled and by its parking brake set down, standing on its jack, whose leg its crank winds and which
-# winds itself up once coupled; its box tipped back over its rear hinge by a ram the carrier's rear outlets work, holding
-# where it stands set down, and its tailgate latched shut until the box tips and then hanging free, so the load pours out
-# under it. It has no script: everything it does is its rows'.
+# carrier while coupled and by its parking brake set down, standing on its jack, a foot on a slider a hand ram winds from
+# the crank's panel, which its step script winds up once coupled; its box tipped back over its rear hinge by a ram the
+# carrier's rear outlets work, holding where it stands set down, and its tailgate latched shut until the box tips and
+# then hanging free, so the load pours out under it. Everything else it does is its rows'.
 #
 # One frame for every position: the item's, the game trailer's own, +x the left, +y up, +z toward the drawbar, its
 # origin on the ground under the tandem's midpoint, level and empty.
 
 name = "Tipping trailer"
 
+[scripts]
+step = "tipping_trailer.luau"   # step(dt), on the game that simulates the trailer: the jack wound up while coupled
+
 # The game's tipping_trailer.mesh, far copy and walk surface, copies of data/machines' files, and the item's own rig,
 # which poses the four tyres at their hubs and the tip ram's six stages between its pins, the two frames below. The
 # asset's origin and axes are the item's. Its colours are trailers.toml's [body]; the tyres' colour is [wheels] color
-# below. The frame, the bed and the tailgate are drawn by the model's parts of their names, their boxes hidden, and the
-# jack's leg by `jack_leg`, slid down by the leg ([drawbar] leg_part); the walk surface's hulls stand on the three bodies
-# in that order.
+# below. The frame, the bed, the tailgate and the jack's foot are drawn by the model's parts of their names, the foot's
+# `jack_leg`, their boxes hidden; the walk surface's hulls stand on the first three bodies in that order.
 [model]
 file = "tipping_trailer.mesh"
 rig = "tipping_trailer_rig.toml"
@@ -39,6 +41,7 @@ damping = { linear = 0.05, angular = 0.2 }
 roll_mass = 2000                           # [frame] mass and [bed] mass, which the tyres roll with the load
 shape = [
   { box = [0.55, 0.10, 2.05], at = [0.0, 0.72, 0.30] },   # [frame] rails_half at rails_at
+  { box = [0.08, 0.06, 0.85], at = [0.0, 0.62, 3.20] },   # [frame] drawbar_half at drawbar_at
 ]
 
 # The box, its origin its tip hinge, [bed] hinge: a body of floor, sides and headboard, the game's bed plates, its rear
@@ -75,6 +78,17 @@ shape = [
   { box = [1.05, 0.31, 0.02], at = [0.0, 1.23, -1.67] },
 ]
 
+# The jack's foot, [frame] jack_half at jack_at with the leg wound up, and the model's inner leg above it: a posed part
+# of the frame, the third box of its one shape as the game's foot is (`frameShape`), Jolt's rigid contact, which lifts
+# the nose as the leg is wound into the ground, the frame's mass and centre of mass the game's whatever the leg does.
+[[body]]
+name = "jack"
+part = "jack_leg"
+origin = [0.0, 0.33, 3.55]                 # [frame] jack_at
+shape = [
+  { box = [0.10, 0.03, 0.10], at = [0.0, 0.33, 3.55] },
+]
+
 # The tip hinge about the frame's -x, positive lifting the front, its stop at 0 the box on the frame.
 [[joint]]
 name = "tip"
@@ -98,12 +112,50 @@ axis = [1.0, 0.0, 0.0]
 min_deg = 0
 max_deg = 100                              # [tailgate] open_max_deg
 
-# The tip ram, which the [drawbar]'s outlets name: worked by the rear outlets' spool of the carrier the drawbar is coupled
-# to and holding where it stands set down, rated to lift the box's 8 t struck full and stalling past some 11 t; its
-# spring damped on the box's mass and its load at the box's middle, 2.15 m ahead of the hinge.
+# The jack's leg, down the frame's -y from its top, [frame] leg_travel: the eye's `jack`, which a set-down winds to meet
+# the ground where the game's trailers' stand pitches the frame onto it, 0.30 m on flat ground. Posed: it goes where
+# its screw winds it and gives to nothing, as the game's jack.
+[[joint]]
+name = "leg"
+kind = "slider"
+posed = true
+parent = "frame"
+child = "jack"
+at = [0.0, 0.33, 3.55]
+axis = [0.0, -1.0, 0.0]
+min = 0
+max = 0.85                                 # [frame] leg_travel
+
+# The crank, at the jack 0.8 m up as the game's (Towed::legAt), worked with the Trailer jack keys within 2.0 m
+# (World::kJackReach).
+[[control]]
+name = "jack"
+label = "Support leg"
+kind = "axis"
+ends = ["raise", "lower"]
+
+[[panel]]
+name = "crank"
+body = "frame"
+at = [0.0, 0.8, 3.55]
+reach = 2.0
+controls = ["jack"]
+
+# The leg's screw, worked by the hand at the crank at [frame] leg_rate, positive winding it down, whatever runs.
+[[ram]]
+name = "jack_ram"
+joint = "leg"
+pump = "hand"
+ask = "jack.value"
+rate = 0.10                                # [frame] leg_rate
+
+# The tip ram, fed by the rear outlets' spool of the carrier the eye is coupled to and holding where it stands set down,
+# rated to lift the box's 8 t struck full and stalling past some 11 t; its spring damped on the box's mass and its load
+# at the box's middle, 2.15 m ahead of the hinge.
 [[ram]]
 name = "tip_ram"
 joint = "tip"
+pump = "outlets"
 rate_deg = 3.5                             # [bed] tip_rate_deg, the whole tip in some 14 s
 relief = 250000                            # [bed] tip_torque, N m at the hinge
 inertia = 3235.75                          # [bed] mass, 700 kg, at 2.15 m
@@ -120,12 +172,14 @@ tip = "tip"
 box = { half_width = 1.05, floor_y = 0.92, top_y = 1.52, front_z = 2.55, rear_z = -1.65 }
 gate = { joint = "gate", latch_deg = 2, open_deg = 2 }
 
-# The drawbar, [frame]'s keys of the game's file: the eye on a carrier's pin when coupled, how far off it may stand and
-# still couple, the rates it is drawn on at, its turn on the pin, the drawbar's box and the jack's foot, laid in the
-# frame's shape after the rails, and the leg's travel and rate, all on the root, the frame; the game's [wheels]
-# brake_torque, each tyre's brake, which the carrier's pedal works while coupled and the parking brake set down; the
-# ram its carrier's rear outlets work; and the model's inner leg, drawn slid down by the leg.
-[drawbar]
+# The eye, [frame]'s keys of the game's file: on a carrier's pin when coupled, how far off it may stand and still
+# couple, the rate it is drawn on at and its turn on the pin, on the root, the frame; like the game's tipping trailer,
+# every pin that takes that trailer takes it. Its nose stands on the jack's leg, `jack`: the set-down winds it to the
+# ground as the game's trailers' stand winds their jack, reading the foot off the jack body's box and the drawbar's front
+# underside off the frame's box reaching furthest forward.
+[tow_eye]
+like = "trailer"
+jack = "leg"
 eye = [0.0, 0.55, 4.05]
 reach = 0.3
 reach_y = 0.5
@@ -133,19 +187,11 @@ draw_rate = 0.5
 yaw_max_deg = 75
 pitch_max_deg = 30
 roll_max_deg = 20
-drawbar_half = [0.08, 0.06, 0.85]
-drawbar_at = [0.0, 0.62, 3.20]
-jack_half = [0.10, 0.03, 0.10]
-jack_at = [0.0, 0.33, 3.55]
-leg_travel = 0.85
-leg_rate = 0.10
-brake_torque = 3000
-outlets = "tip_ram"
-leg_part = "jack_leg"
 
 # The tyres, the game's file's [wheels] sizes on trailers.toml's [wheels] and [soil]: four flotation tyres, none driven,
-# all braked at the drawbar's brake_torque.
+# all braked at brake_torque by the carrier's pedal while coupled and whole set down.
 [wheels]
+brake_torque = 3000
 radius = 0.43
 width = 0.40
 rim_radius = 0.20

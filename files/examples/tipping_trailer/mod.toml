@@ -1,5 +1,5 @@
 # The game's tipping trailer as a mod: one item, its file tipping_trailer.toml, the game's own model and far copy beside
-# it, and its own rig.
+# it, its own rig and its step script.
 
 format = 2
 id = "tipping_trailer"

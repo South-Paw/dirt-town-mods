@@ -1,0 +1,23 @@
+*Performance*
+
+* Before, a dozer's or excavator's track chains were solved on most ticks even standing still; now a standing track rests and a moving one costs about a third less.
+* Before, a standing track's chain could creep round its wheels, and the ground slid round them under rising snow; now it holds still.
+* Before, a wheeled machine's tyres read every sample under them each tick; now they skip the ones that cannot touch, about half the cost on a driven hauler.
+* Before, the Windows build spent over a quarter of each wheel's placement on a slow lookup; now the machines' share of the tick is about a third lower there.
+* Before, walking over a ramp filled with blast rock could slow a host's game to a crawl; now it costs what any walk costs.
+* Before, every felled tree's crown and roots checked every part of every machine each tick; now they check only what is near them.
+
+*Editor*
+
+* Before, the ground rebuilt live under a held field drag, sculpt or sharpen stroke, which stalled on any larger map; now the stroke moves the cage alone and the ground follows when the stroke is done.
+
+*Mods*
+
+* New: "publish preview" puts a second Workshop item of your mod up, stamped with this build, which older games leave inactive, so players on the default build keep your stable item.
+* New example mod: the towed wheeled crusher, built from the format's rows and scripts alone, with new rows for belts, an intake onto a belt, a shaker, a jaw, side panels and posed joints.
+* Before, a trailer mod named its eye `[drawbar]`; now it is `[tow_eye]`, and a mod written for the last staging build must rename it.
+* Before, the mod manual said twenty things the game does not do; now it matches the game.
+
+*Languages*
+
+* German: 24 corrections by GearHunter.

@@ -1,6 +1,6 @@
 # Dirt Town mods
 
-A mod adds machines to Dirt Town. A mod's machine is built from a few rigid bodies on joints, and every other thing it has, its engine, hydraulic pump and rams, tracks or wheels and their drive, steering, seat and controls, grade hold, bed, hitch, winch, model, lamps and sounds, is one row of its file that adds that part. Rows pass values to each other by name, and the machine's own behaviour, what makes it this machine and not another, is up to three small Luau scripts. This zip holds five examples, the game's own crawler dozer, articulated hauler, pickup truck, large wheel loader and excavator written as mods, and three tools for a mod of your own: `tools/mod_build.py`, which packs a 3D model, `tools/mod_coarse.py`, which makes the packed model's far copy, and `tools/mod_walk.py`, which fits to it the walk surface a player on foot stands on. This guide covers playing with mods first, then the examples, then making one.
+A mod adds machines to Dirt Town. A mod's machine is built from a few rigid bodies on joints, and every other thing it has, its engine, hydraulic pump and rams, tracks or wheels and their drive, steering, seat and controls, grade hold, bed, hitch, winch, model, lamps and sounds, is one row of its file that adds that part. Rows pass values to each other by name, and the machine's own behaviour, what makes it this machine and not another, is up to three small Luau scripts. This zip holds seven examples, the game's own crawler dozer, articulated hauler, pickup truck, large wheel loader, excavator, tipping trailer and wheeled crusher written as mods, and three tools for a mod of your own: `tools/mod_build.py`, which packs a 3D model, `tools/mod_coarse.py`, which makes the packed model's far copy, and `tools/mod_walk.py`, which fits to it the walk surface a player on foot stands on. This guide covers playing with mods first, then the examples, then making one.
 
 ## Playing with mods
 
@@ -15,9 +15,9 @@ The demo's folder is `Dirt Town Demo` in place of `Dirt Town`. You do not have t
 
 ### Installing a mod
 
-1. Copy a mod's folder, the folder that holds its `mod.toml`, into the mods folder. To try an example, copy `examples/crawler_dozer`, `examples/articulated_hauler`, `examples/flatbed_truck`, `examples/wheel_loader`, `examples/crawler_excavator` or `examples/tipping_trailer` from this zip, so that you have `mods/crawler_dozer/mod.toml`.
+1. Copy a mod's folder, the folder that holds its `mod.toml`, into the mods folder. To try an example, copy `examples/crawler_dozer`, `examples/articulated_hauler`, `examples/flatbed_truck`, `examples/wheel_loader`, `examples/crawler_excavator`, `examples/tipping_trailer` or `examples/wheeled_crusher` from this zip, so that you have `mods/crawler_dozer/mod.toml`.
 2. Press MODS on the main menu, then RELOAD. The game reads the mods folder when it starts and again at each RELOAD, so a mod copied in or changed while the game runs is read at the next RELOAD; leave a site for the main menu first.
-3. Each mod is listed under FOUND as loaded, with its size and its machines under it, or as refused, with one line saying why. The box at the right of a loaded mod switches it off: it stays listed as off, its machines leave the station and a save's machines of it are kept for when it is back on, as for a mod that is not installed. The game remembers what you switched off.
+3. Each mod is listed under FOUND as loaded, with its size and its machines under it, as inactive, with the line saying why it is not used, or as refused, with one line saying why. The box at the right of a loaded mod switches it off: it stays listed as off, its machines leave the station and a save's machines of it are kept for when it is back on, as for a mod that is not installed. The game remembers what you switched off. An inactive mod has nothing wrong with it and has no switch: it "needs a newer game: made for build N, this game is build M", a preview made for a game newer than yours, which loads once your game is updated, or it is one of two subscribed Workshop items of one mod id, "replaced by version N, Workshop item M" where the other has a higher `version` and "the same version N as Workshop item M" where both have the same.
 
 Each mod sits in a folder of its own directly inside the mods folder. A folder without a `mod.toml` is ignored. A mod with anything wrong in it is refused whole, none of its machines loaded, and the game goes on without it. A mod's files, the ones the game reads, may hold 256 MB together.
 
@@ -25,11 +25,11 @@ Each mod sits in a folder of its own directly inside the mods folder. A folder w
 
 Mods are on the Steam Workshop beside the sites. Press BROWSE WORKSHOP on the Mods page, or open Dirt Town's Workshop in Steam, and subscribe to a mod: Steam downloads it, and the next time you are at the main menu it is on the Mods page under FOUND, marked "from the Workshop" with a key to its page, and its machines are at the station. You do not copy anything into the mods folder. When its author updates it, Steam downloads the update and the game takes it at the main menu; a save's machines of a mod that changed stand where they were saved, at rest. Unsubscribe in Steam to remove it: a running game notices at its next sync at the main menu, at the latest when it next starts. A Workshop item that is too large or has too many files is listed as refused with the reason.
 
-If a mod in your own mods folder has the same id as a subscribed one, yours is used and the Workshop copy is listed as refused, saying so.
+If a mod in your own mods folder has the same id as a subscribed one, yours is used, whatever the versions, and the Workshop copy is listed as refused, saying so. If you subscribe to two Workshop items of one mod id, an author's stable item and its preview, the higher `version` your game can read is used and the other is listed as inactive; if the one used is refused, unsubscribe from it to use the other.
 
 ### Getting the machines
 
-A mod's machines are at the forward station like the game's own: every player owns every loaded mod's machines without finding or buying them, and a vehicle's delivery and its recovery from the field cost what the game's own vehicles' do, an attachment being free. A machine with a seat is listed as a vehicle. A machine with `[hooks]` is listed as an attachment: ordered alone it is delivered beside the station, and it goes on every machine with a bracket, the game's large wheel loader and every mod machine with a `[bracket]`, which may be ordered wearing it or have it put on at the station, and it is sent back as the game's attachments are. A machine with `[drawbar]` is listed as a trailer: ordered, it is delivered beside the station standing on its tyres and its jack, at what the game's trailers' delivery costs, and it is hitched by backing a pin up to its eye, the game's machines' and every mod machine's with a `[[hitch]]`, and sent back as the game's trailers are. Any other machine without a seat is not offered at the station, and the Mods page lists it as "not at the station".
+A mod's machines are at the forward station like the game's own: every player owns every loaded mod's machines without finding or buying them, and a vehicle's delivery and its recovery from the field cost what the game's own vehicles' do, an attachment being free. A machine with a seat is listed as a vehicle. A machine with `[hooks]` is listed as an attachment: ordered alone it is delivered beside the station, and it goes on every machine with a bracket, the game's large wheel loader and every mod machine with a `[bracket]`, which may be ordered wearing it or have it put on at the station, and it is sent back as the game's attachments are. A machine with `[tow_eye]` is listed as a trailer: ordered, it is delivered beside the station standing on its tyres, at what the game's trailers' delivery costs, and it is hitched by backing a pin up to its eye, the game's machines' and every mod machine's with a `[[hitch]]`, and sent back as the game's trailers are. Any other machine without a seat is not offered at the station, and the Mods page lists it as "not at the station".
 
 ### Multiplayer
 
@@ -39,7 +39,7 @@ Hosting a game is how you let friends try a mod you have not published: they get
 
 ### Saves
 
-A save that holds a mod's machine still loads if you remove the mod: that machine is left out, the game tells you so once, and the save keeps its record. When the mod is back, the machine comes back where it was saved. A save keeps, and every other player's game is sent, where the machine's first body stands, every joint axis's position, each articulation's two turns, each bogie's two beams, an oscillating axle's roll, a road drive's front wheels' steer, the engine, the seat's revs and speed, the parking brake, the tailgate and what is on its hitch, so a machine saved steered, tipped and laden comes back so, and another player sees it so. If a mod's machine changed its bodies, joints, articulations, bogies, oscillating axle or road drive since the save, it stands where it was saved with every joint at its rest position.
+A save that holds a mod's machine still loads if you remove the mod: that machine is left out, the game tells you so once, and the save keeps its record. When the mod is back, the machine comes back where it was saved. A save keeps, and every other player's game is sent, where the machine's first body stands, every joint axis's position, each articulation's two turns, each bogie's two beams, an oscillating axle's roll, a road drive's front wheels' steer, each `[[value]]`, the panels' latched toggles, the engine, the seat's revs and speed, the parking brake, the tailgate and what is on its hitch, so a machine saved steered, tipped and laden comes back so, and another player sees it so. If a mod's machine changed the number of its bodies, its joints' names, kinds or bodies, its articulations, bogies, oscillating axle, road drive, belts or values, or whether it has a seat, tracks, a hitch, a tailgate, a bracket, a coupler or a tow eye since the save, it stands where it was saved with every joint at its rest position.
 
 ### What a mod can do
 
@@ -54,13 +54,17 @@ The game's log is a file under the `log` folder beside the `mods` folder.
 3. Publish it: with Steam running, the Mods page shows a PUBLISH key under each loaded mod of your own folder. The first time, the game asks whether the mod is one you made: publish only your own work, since a copy of another author's mod is removed from the Workshop. It then uploads exactly the files the game reads, nothing else of the folder; the item's title is the mod's `name`, its thumbnail is the game's own picture of the first item, taken as you publish on plain sand from the same three-quarter front view for every mod (see "Pictures"), and Steam's page for it opens so you can write its description, add pictures and set who can see it. You may have to accept the Steam Workshop agreement on that page first.
 4. Update it: raise `version` in `mod.toml` and press UPDATE WORKSHOP. An update is refused, with a line beside the key, if nothing changed since the last publish or if `version` is not higher than the last one published. Steam shows "Version N" as the update's change note.
 
-Publishing writes a small file, `workshop.toml`, into your mod's folder, naming the item and what you last sent. Keep it with the folder: it is how the game knows to update that item rather than make a new one. It is not part of the mod and is never uploaded; no item, rig or walk file may be named `workshop.toml`. If you delete the item on Steam, the next press says the item is gone and removes the file, and the press after publishes a new item.
+5. Try it on a preview, when a change uses something only a newer game reads, such as a key a staging build added: press PUBLISH PREVIEW, from the game build you made the change for. The first time, the game asks as it does for a first publish. A preview is a second Workshop item of the same mod, titled "NAME (preview)", which stays beside your mod's own item: the game uploads the same files as for a publish, except that the uploaded `mod.toml` starts with `needs_build = N`, N being your game's build; your folder is not changed. Players on an older build who subscribe to it see it inactive, "needs a newer game", and keep using your mod's own item. Players subscribe to both items, and each game uses the highest `version` it can read, so raise `version` for the preview above your mod's own item's; a preview whose `version` is not is refused. Update the preview with UPDATE PREVIEW: the same rules as for an update apply, judged against the last preview. When the change is ready for every player, raise `version` again and press UPDATE WORKSHOP, so the mod's own item passes the preview; keep the preview item for the next round. Do not write `needs_build` in your own `mod.toml`: a preview of a mod that has it is refused.
+
+If you play on a Steam beta branch, such as a staging build, an UPDATE WORKSHOP asks first, and a first PUBLISH says so too: your mod's own item reaches every player, those on the default branch as well, and their game refuses a mod that uses what only your build reads. PUBLISH PREVIEW is the way to send such a change to players of your build alone.
+
+Publishing writes a small file, `workshop.toml`, into your mod's folder, naming the item and what you last sent. Keep it with the folder: it is how the game knows to update that item rather than make a new one. It is not part of the mod and is never uploaded; no item, rig or walk file may be named `workshop.toml`. It names the preview item too, once you have published one. If you delete an item on Steam, the next press of its key says the item is gone and forgets it, and the press after publishes a new item; the other item is kept. There is no switch for one of the two items on the Mods page: the switch is by mod id, so it switches both. A mod that exists only as a preview is inactive on every older build.
 
 A mod item is tagged "Vehicle mod" and "Mod format 2" (a site is tagged "Map"), which is how players find mods on the Workshop. A published item also carries its mod's id. Before a first publish the game asks the Workshop whether another Steam account's item already has that id, and if one does, refuses with a line beside the key and opens that item's page: if the item is a copy of your mod, report it there and in the Dirt Town Discord, and publish again once it is gone; if it is another author's own mod, choose another id. An item published before this check takes the id at its next update, so update yours once: raise `version` in `mod.toml`, which is change enough, and press UPDATE WORKSHOP. Only a public item holds its id. The game does not check your items' ids: if another author's mod uses the same item id, a player subscribed to both gets one of them and the other refused, so choose ids that are your own.
 
 ## The examples
 
-The zip's six examples are machines of the game written as mods, every figure the same as the machine you drive in the game, each with the game's own model and recordings. Copy any of them into your mods folder and it is at the station beside the game's own. Between them every row kind in this guide is used, and their files are commented row by row. Read them beside this guide, and start a mod of your own from the one nearer to it.
+The zip's seven examples are machines of the game written as mods, every figure the same as the machine you drive in the game, each with the game's own model and recordings. Copy any of them into your mods folder and it is at the station beside the game's own. Between them every row kind in this guide is used, and their files are commented row by row. Read them beside this guide, and start a mod of your own from the one nearer to it.
 
 ### crawler_dozer
 
@@ -190,26 +194,56 @@ The zip's six examples are machines of the game written as mods, every figure th
 
 ### tipping_trailer
 
-`examples/tipping_trailer` is the game's tipping trailer, a tandem-axle farm tipper that a machine with a pin hitch tows, at the station among the trailers as "Tipping trailer". It has no seat, no engine, no pump, no sounds and no script: everything it does is its rows', worked from its carrier's seat and by a player on foot at its jack. It shows what the other five do not:
+`examples/tipping_trailer` is the game's tipping trailer, a tandem-axle farm tipper that a machine with a pin hitch tows, at the station among the trailers as "Tipping trailer". It has no seat, no engine, no pump and no sounds: it is worked from its carrier's seat and by a player on foot at its jack's crank, and a short step script winds its jack up once it is coupled. It shows what the other five do not:
 
-- A drawbar, `[drawbar]`, which makes the item a towed machine that every pin couples: its eye, how far off a pin it still couples (`reach`, `reach_y`) and how fast it is drawn on, how far it turns on the pin, the drawbar's box and the jack's foot in the frame's shape, the leg a player on foot winds with the Trailer jack keys and that winds itself up once coupled, and `brake_torque`, the tyres' brake, which the carrier's brake works while it is coupled and which stands on set down.
-- A frame on one axle line: two `[[axle]]` rows of undriven tyres on a `[[bogie]]`'s walking beams, the frame's origin on the ground under the tandem's middle, its tyres rated on the weight the eye or the jack's foot leaves them.
-- A box tipped from the carrier's seat: the bed is a body on the `tip` hinge, and `[drawbar] outlets` names its `[[ram]]`, which has no pump of its own, so the carrier's rear outlets raise and lower it while it is coupled and it holds where it stands set down.
+- A tow eye, `[tow_eye]`, which makes the item a towed machine, `like = "trailer"` the game's tipping trailer, so the station fits it where it fits that one: its eye, how far off a pin it still couples (`reach`, `reach_y`) and how fast it is drawn on, and how far it turns on the pin. Its tyres' brake is `[wheels] brake_torque`, which the carrier's brake works while it is coupled and which stands on set down. The drawbar itself is a box in the frame's `shape`.
+- A jack made of ordinary rows: a `jack` foot body on a posed `leg` slider under the frame, a part of the frame's one body as the game's jack's foot is, drawn by the model's `jack_leg` part, a `[[ram]]` with `pump = "hand"` that moves it with no engine, asked by an axis control on a `[[panel]]` at the crank, which a player on foot works with the Trailer jack keys, and a step script, `tipping_trailer.luau`, that winds it all the way up from the moment it is coupled until a hand takes the crank, reading `machine.coupled()`. The eye's `jack` names the slider, so wherever it is set down or respawned the leg is wound to the ground as the game's trailer's is, 0.30 m on flat ground.
+- A frame on one axle line: two `[[axle]]` rows of undriven tyres on a `[[bogie]]`'s walking beams, the frame's origin on the ground under the tandem's middle, its tyres rated on the weight the eye leaves them.
+- A box tipped from the carrier's seat: the bed is a body on the `tip` hinge and its `[[ram]]` has `pump = "outlets"`, so the carrier's rear outlets raise and lower it while it is coupled and it holds where it stands set down.
 - A plain box for its load, `[[container]] box`, and a tailgate that is a body on a hinge of its own, held shut by the container's `gate` until the box tips past `latch_deg` and hanging free past that, so the load pours out under it.
 - Plates that stand on a heap they tip onto: the bed's and the tailgate's `cut` with `push = false`, and `tool_coat = false`, so they wear the body's colour and not a tool's dirt. The tailgate states its `inertia`.
-- A rig file that draws the tip ram's six stages between two of the model's `frames`, a `[[telescope]]` row, and the jack's inner leg slid down by the leg, `[drawbar] leg_part`.
+- A rig file that draws the tip ram's six stages between two of the model's `frames`, a `[[telescope]]` row.
 - Three `[[recovery]]` points and nothing else a tow chain hooks.
 
 | File | What it is |
 |---|---|
 | `mod.toml` | The manifest: the mod's id, name and its one item. |
-| `tipping_trailer.toml` | The item file: three bodies (frame, bed, tailgate), the tip hinge and the tailgate's hinge, the tip ram, the box container and its gate, the drawbar and its jack, four tyres on two axles and a bogie, three recovery points, the model and its colours. |
+| `tipping_trailer.toml` | The item file: four bodies (frame, bed, tailgate, the jack's foot, a posed part of the frame), the tip hinge, the tailgate's hinge and the jack's posed slider, the tip ram and the jack's hand ram, the crank's control and panel, the box container and its gate, the tow eye, four tyres on two axles and a bogie, three recovery points, the model and its colours. |
+| `tipping_trailer.luau` | The step script: the jack wound up once coupled. |
 | `tipping_trailer.mesh` | The packed model. |
 | `tipping_trailer.coarse` | The model's far copy. |
 | `tipping_trailer.walk.toml` | The walk surface, its hulls on the frame, the bed and the tailgate. |
 | `tipping_trailer_rig.toml` | The rig file: the four tyres at their hubs and the tip ram's six stages. |
 
-Getting it into play: order it at the forward station's TRAILERS, back a machine's pin up to its eye and press Hitch, or walk up to the hitch and press Use; if the eye stands too low or too high for the pin, wind the jack at its crank first. A site starts one standing with an `[[attachment]]` row of `kind = "tipping_trailer"`, its id, and coupled on a carrier's pin where the carrier's row states `trailer = "tipping_trailer"`. A save keeps it, its leg and its bed's and tailgate's angles, and in a session every player hitches, winds and tows it as they do the game's trailers.
+Getting it into play: order it at the forward station's TRAILERS, back a machine's pin up to its eye and press Hitch, or walk up to the hitch and press Use; if the eye stands too low or too high for the pin, wind the jack at its crank first. A site starts one standing with an `[[attachment]]` row of `kind = "tipping_trailer"`, its id, and coupled on a carrier's pin where the carrier's row states `trailer = "tipping_trailer"`. A save keeps it, its jack's and its bed's and tailgate's positions, and in a session every player hitches, winds and tows it as they do the game's trailers.
+
+### wheeled_crusher
+
+`examples/wheeled_crusher` is the game's wheeled crusher, a towed jaw crusher on a tandem of flotation tyres that a machine with a pin hitch tows, `like = "wheeled_crusher"` on its tow eye so that the pins that take the game's crusher take it, at the station among the trailers as "Wheeled crusher", its item id `jaw_crusher`. It has no seat: a player on foot starts its engine and stands it on its legs from the control box on its left side panel, and it runs on with nobody aboard. It shows what the other six do not:
+
+- An engine with no seat, `[[engine]]` with `run`, started and stopped by the `switch` toggle on a `[[panel]]`, which a player on foot works with Use, a second panel at the level button for the `legs` toggle, and a third at the drawbar's crank for its jack. Each says at the panel what the game's crusher says there (`prompts`), the legs work only while the engine runs (`needs`), the control box leads Use while the crusher is stopped and the nearer of the two once it runs (`lead`), and the render script presses the level button in when Legs is worked (`machine.worked`), so a player at its side panel meets the game's crusher.
+- Four legs made of posed parts (`posed = true`): each an outrigger on a slider out from the frame, a leg on a slider under it and a pad on a gimbal under that, whose three turns about y, z and x stand it at any tilt, none a body of its own but shapes of the frame's one body that move as their rams move them, as the game's crusher carries its feet in its frame's shape, so the frame keeps its 15 t and its centre of mass whatever the legs do and a leg run into the ground lifts the frame as the physics pushes the foot out; worked by hand rams the step script, `jaw_crusher.luau`, asks only while the engine runs. It runs the game's level button's run on them: the `legs` toggle on, the outriggers out, each leg down until its pad bears (`Body:bears`) or it reaches its travel, then each leg pushing under a low corner and giving way under a high one, the jack wound up while its foot bears, until nothing moves and the frame stands still; the toggle off, the jack down to the ground, the legs up and the outriggers in. Every leg moves a step a tick at its ram's rate, as the game's, and the run's state, a `[[value]] level`, is what a save, a load and a player taking it over go on from. Each pad turns toward the ground under it while it stands within 0.1 m of it, up to 15 degrees at 60 a second, as the game's. A site's own standing loose begins with `start("site")`, which latches the toggle (`machine.latch`) and stands the crusher on its legs with its engine off until it stands level, as the game's does; one delivered, respawned or called begins `"stood"` or `"new"`, on its tyres with its legs up. A load starts its shaft from rest and a player taking it over goes on from the shaft's share, as the game's.
+- A drawbar jack, `[tow_eye] jack`, wound to the ground wherever it is set down, its crank a panel `reach_up` 2.0 m, the game's crank's.
+- A conveyor, `[[belt]] main`, its loop the rig file's `[loop.main]`, which the step script spins up with the engine and down again without it, as it does the intake and the jaw: the script's share is all that runs them.
+- A hopper, `[[container]] hopper`, with its own funnel's figures and a `mouth` in its floor that drains the load into the jaw's chamber, and an `[[intake]]` there that takes the loose material and lays it crushed on the belt. Across the mouth lies the game's plate, a box of the frame that `passes` the loose rocks and, where the crusher is simulated, the loose material, and that a player can stand on (`walk`), so a boulder too big for the jaw bridges it, a log rests on it and another player's game shows that player's material resting on it as the game's crusher does. A rock landing in the hopper is heard on its steel (`[[shaker]] metal`), the frame is nothing a thumb grips (`gripped = false`), its engine floods in deep water at the game's box (`[[engine]] flood`), and an order past the site's load slots says "no room for another hopper".
+- A shaker, `[[shaker]] shake`, over the hopper and down into the jaw's chamber (`also`), that makes the rocks in it jump about, which the step script runs at the shaft's share and boosts by `tune.hop_starved` once the jaw has had rocks in it and taken and broken none for `tune.starved_s` (`Shaker:run`, `Jaw:took`, `Jaw:broke`), so a rock resting on others still comes down; a rock jaw, `[[jaw]] rock`, that takes a rock body at the mouth whole or breaks one too big, and chews it onto the belt, the rock drawn shoved by the swing jaw as the render script rocks it (`draw.swing`); and boards that walk rocks down to it, plates that `carries` at the share the step script sets (`Body:carry`).
+- A `[[value]]`, `shaft`, the eccentric shaft's share of its full run, which the step script spins up and down with the engine; an engine whose revs follow it (`[[engine]] revs`), and two `[[loop_voice]]` recordings, the crushing and a rock in the jaw, that the render script, `jaw_crusher_render.luau`, plays by it, while it rocks the swing jaw, turns the flywheels and shakes the hopper (`Part:spin`, `Value:get`).
+
+| File | What it is |
+|---|---|
+| `mod.toml` | The manifest: the mod's id, name and its one item, `jaw_crusher`. |
+| `jaw_crusher.toml` | The item file: fourteen bodies (the frame, its 24 boxes the game's with the plate across the mouth, and posed on it the jack's foot, four outriggers, four legs and four pads), their nine posed sliders and four posed gimbals, the three controls with their prompts and three panels, the shaft's, the jack's and the level button's run's values, the engine, twenty-one hand rams, the belt, the hopper container and its mouth, the jaw's intake, the hopper's shaker, the rock jaw, the tow eye, four tyres on two axles and a bogie, three recovery points, the model and its colours, the exhaust, the engine's voice and the two loops. |
+| `jaw_crusher.luau` | The step script: the site's placed run and whether the jack's foot bears, which its crank's prompt reads, begun in `start(how)`; the shaft, the belt, the intake, the shaker, the jaw and the boards spun up with the engine as the tick before left it, the shaker's kick boosted while the jaw starves, the level button's run of the legs, the pads and the jack. |
+| `jaw_crusher_render.luau` | The render script: the swing jaw, the flywheels and the hopper's shake, the engine's heard load and the two loops, the level button pressed in and the outriggers' rams' middle stages slid half as far as their outriggers. |
+| `wheeled_crusher.mesh` | The packed model. |
+| `wheeled_crusher.coarse` | The model's far copy. |
+| `wheeled_crusher.walk.toml` | The walk surface, its hulls all on the frame. |
+| `jaw_crusher_rig.toml` | The rig file: the game's crusher rig with the belt's loop, then the four tyres at their hubs. |
+| `engine_medium_loader_1.wav`, `engine_crusher_1.wav` | The engine's two loops. |
+| `rock_crush_start.wav` | The engine's start. |
+| `rock_crushing.wav`, `rock_crushing_active.wav` | The crushing loop and the rock in the jaw. |
+
+Getting it into play: order it at the forward station's TRAILERS and tow it on any pin, or start one on a site with an `[[attachment]]` row of `kind = "jaw_crusher"`. A site's own stands itself on its legs from the start. Set one down, walk to the control box and press Use to start the crusher, then once its engine runs step to the level button a metre toward the drawbar and press Use to level it on its legs; tip or pour material into the hopper and it comes off the belt's head crushed. A save keeps it, its legs' and jack's positions and its switches, and in a session every player works its panels as they do the game's crusher's.
 
 A good way to start a mod of your own is to copy an example's folder, give it a new mod id and item id, and change it a row at a time, starting the game after each change to read the Mods page.
 
@@ -234,9 +268,9 @@ Every file is TOML (https://toml.io) or the format its section below says. Nothi
 
 ### Ids and names
 
-A mod's id and each item's id are 1 to 32 characters of `a`-`z`, `0`-`9` and `_`, starting with a letter, and not ending in `_` followed by digits (the game names a second machine of a kind `kind_2`). A save keeps a machine under its item's id and its mod's id, so change neither once players have saves: to a save, an item whose id or whose mod's id has changed is a mod that is not loaded, its machine left out with "Left out, its mod is not loaded" and its record kept for a later save, as under [Saves](#saves). There is no alias that maps an old id to a new one. An item's id may not be one of the game's own machines or attachment words, such as `dozer`, `bucket` or `none`, nor an item of a mod read before it; a mod's id may not be a mod's read before it. Mods are read in their folders' name order. A game loads at most 256 mods: beyond that, those last by mod id are refused.
+A mod's id and each item's id are 1 to 32 characters of `a`-`z`, `0`-`9` and `_`, starting with a letter, and not ending in `_` followed by digits (the game names a second machine of a kind `kind_2`). A save keeps a machine under its item's id and its mod's id, so change neither once players have saves: to a save, an item whose id or whose mod's id has changed is a mod that is not loaded, its machine left out with "Left out, its mod is not loaded" and its record kept for a later save, as under [Saves](#saves). There is no alias that maps an old id to a new one. An item's id may not be one of the game's own machines or attachment words, such as `dozer`, `bucket` or `none`, nor an item of another loaded mod. Mods are read in their folders' name order, and of two mods of one id the one read first is loaded and the other refused, "mod id ... is taken". Two subscribed Workshop items of one mod id are the exception: the game picks one by their `mod.toml` files before it reads either, the one with the higher `version`, or where the versions are equal the one with the lower `needs_build`, a stable item before its preview, else the one read first, and the other is inactive, "replaced by version N, Workshop item M" or "the same version N as Workshop item M". The other is never read, so if the one picked is refused, as when it requires a mod you do not have, nothing of that mod loads: unsubscribe from the refused item, usually the preview, and press RELOAD to use the other. So an author can keep two Workshop items of one mod, a stable one and a preview with a higher `version`, and a player subscribed to both plays the preview where their game reads it and the stable one where it does not. A Workshop copy never replaces a mod of the same id in your own mods folder: it is refused, as under [From the Steam Workshop](#from-the-steam-workshop). A game loads at most 256 mods: beyond that, those last by mod id are refused.
 
-The names of bodies, joints, gimbal axes and unit rows inside an item follow the same rule. Bodies have names of their own, joints have names of their own, and every unit row (`[[ram]]`, `[[steer]]`, `[[roll_spring]]`, `[[track_pair]]`, `[[seat]]`, `[[control]]`, `[[filter]]`, `[[engine]]`, `[[pump]]`, `[[hydrostatic_drive]]`, `[[wheel_drive]]`, `[[road_drive]]`, `[[grade_hold]]`, `[[hitch]]`, `[[container]]`, `[[tailgate]]`) has a name no other unit row of the item has.
+The names of bodies, joints, gimbal axes and unit rows inside an item follow the same rule. Bodies have names of their own, joints have names of their own, and every unit row (`[[ram]]`, `[[steer]]`, `[[roll_spring]]`, `[[track_pair]]`, `[[seat]]`, `[[control]]`, `[[filter]]`, `[[engine]]`, `[[pump]]`, `[[hydrostatic_drive]]`, `[[wheel_drive]]`, `[[road_drive]]`, `[[grade_hold]]`, `[[hitch]]`, `[[container]]`, `[[tailgate]]`, `[[intake]]`, `[[shaker]]`, `[[jaw]]`, `[[value]]`) has a name no other unit row of the item has.
 
 ### mod.toml
 
@@ -258,11 +292,12 @@ file = "crawler_dozer.toml"
 | `id` | id | required | The mod's id. |
 | `name` | text, 1 to 64 bytes | required | What a player reads on the Mods page. |
 | `author` | text, up to 64 bytes | empty | Optional. |
-| `version` | whole number, 0 to 2147483647 | 1 | The mod's own version, shown on the Mods page. Raise it to update your Workshop item. |
+| `version` | whole number, 0 to 2147483647 | 1 | The mod's own version, shown on the Mods page. Raise it to update your Workshop item. Of two subscribed Workshop items of one id, the higher version is loaded (see [Ids and names](#ids-and-names)). |
+| `needs_build` | whole number, 1 to 99999999999 | none | The oldest game build that can read the mod. Leave it out: the game writes it when you publish a preview. A game whose build is lower leaves the mod inactive, "needs a newer game: made for build N, this game is build M", without reading the rest of it, so a preview may use keys an older game does not know. |
 | `[[item]]` | 1 to 32 tables | required | One machine each: `id`, the item's id, and `file`, the item file's plain name ending in `.toml`. |
 | `[[requires]]` | 0 to 16 tables | none | The mods this one needs, each a table of its own: `id`, another mod's id (not this mod's own, and not twice), and `min_version`, a whole number from 1, default 1, the lowest `version` of that mod that will do. |
 
-A mod whose `[[requires]]` no loaded mod meets, the mod missing, refused, switched off on the Mods page or of a lower `version`, is refused with a line naming what is missing, and so is a mod that requires it in turn. The order of the folders never matters. The Mods page lists a loaded mod's requirements under its id. A mod with requirements can be published only once each mod it requires is on the Workshop, published by you or subscribed to, since a player who subscribes could get no other; the published item then lists them as its required items on its Steam page.
+A mod whose `[[requires]]` no loaded mod meets, the mod missing, refused, switched off on the Mods page or of a lower `version`, is refused with a line naming what is missing, and so is a mod that requires it in turn. The order of the folders never matters. The Mods page lists a loaded mod's requirements under its id. A mod with requirements can be published only once each mod it requires is on the Workshop, published by you or subscribed to, since a player who subscribes could get no other; the published item then lists them as its required items on its Steam page. A publish that is not a preview is refused while a mod it requires is loaded from its author's preview item, "the mod '...' is loaded from its preview", since players on an older game could not use that preview; a preview may require one.
 
 ```toml
 [[requires]]
@@ -270,7 +305,7 @@ id = "crawler_dozer"
 min_version = 2
 ```
 
-What is not there, and why: a mod cannot read, change or replace another mod's files or items, so there is no load order to set, and no optional mods or conflicts to declare. The one clash two mods can have, an id or an item id taken, is already refused. A requirement you take out of `mod.toml` stays on the Workshop item's list of required items until you remove it on the item's page.
+What is not there, and why: a mod cannot read, change or replace another mod's files or items, so there is no load order to set, and no optional mods or conflicts to declare. The one clash two mods can have, an id or an item id taken, is already refused, except that of two subscribed Workshop items of one id the higher version is loaded. A requirement you take out of `mod.toml` stays on the Workshop item's list of required items until you remove it on the item's page.
 
 ### The item file
 
@@ -285,13 +320,15 @@ The file's top level holds one plain key, `name`, text of 1 to 64 bytes, require
 | `[scripts]` | one | "Scripts" |
 | `[tune]` | one, 64 entries | "Scripts" |
 | `[[body]]` | 33 | "Bodies" |
-| `[[joint]]` | 32 state slots: a joint axis each, two an articulation, two a `[[bogie]]` and one an oscillating `[[axle]]` | "Joints" |
+| `[[joint]]` | 32 state slots: a joint axis each, two an articulation, two a `[[bogie]]`, one an oscillating `[[axle]]`, one a `[[road_drive]]` and one a `[[value]]` | "Joints" |
 | `[[plane]]` | 4 | "Planes" |
 | `[[seat]]` | 1 | "The seat" |
 | `[[passenger_seat]]` | 32, on a machine with a `[[seat]]` | "Passenger seats" |
 | `[[engine]]` | 1 | "The engine" |
 | `[[control]]` | 32 controls and 1 select | "Controls" |
+| `[[panel]]` | 4, 8 controls each and 24 toggles together | "The panel" |
 | `[[filter]]` | any | "The travel mix" |
+| `[[value]]` | one state slot each, of the 32 `[[joint]]` counts | "Values" |
 | `[[pump]]` | 1 | "The pump" |
 | `[[ram]]` | one a joint axis | "Rams" |
 | `[[steer]]` | one a motored articulation axis | "Steers" |
@@ -303,17 +340,22 @@ The file's top level holds one plain key, `name`, text of 1 to 64 bytes, require
 | `[[road_drive]]` | 1, not with a `[[hydrostatic_drive]]` or a `[[wheel_drive]]` | "The road drive" |
 | `[[grade_hold]]` | 1 | "The grade hold" |
 | `[[hitch]]` | 1 | "The hitch" |
-| `[drawbar]` | one table, on the root; beside it only `name`, `[model]`, `[[body]]`, `[[joint]]`, `[[ram]]`, `[[container]]`, `[wheels]`, `[[axle]]`, `[[bogie]]` and `[[recovery]]` | "The drawbar" |
+| `[tow_eye]` | one table, on the root; never beside `[[seat]]` or `[[track_pair]]` | "The tow eye" |
 | `[[container]]` | 1 | "The container" |
 | `[[tailgate]]` | 1, on the container | "The tailgate" |
+| `[[belt]]` | 2 | "The belt" |
+| `[[intake]]` | 4 | "The intake" |
+| `[[shaker]]` | 4 | "The shaker" |
+| `[[jaw]]` | 1 | "The jaw" |
 | `[[recovery]]`, `[rings]` | 16 points, one table | "Recovery points" |
 | `[winch]` | one table | "The winch" |
 | `[deck]` | one table | "The deck" |
 | `[bracket]` | one table | "The bracket" |
 | `[coupler]` | one table, not beside `[bracket]` or `[[hitch]]` | "The quick coupler" |
-| `[hooks]` | one table; beside it only `name`, `[[body]]`, `[[joint]]`, `[[ram]]`, `[[control]]`, `[scripts]`, `[model]`, `[bucket]`, `[catch]` and `[[recovery]]` (see "What an attachment cannot be yet") | "The bracket" |
+| `[hooks]` | one table; beside it only `name`, `[[body]]`, `[[joint]]`, `[[ram]]`, `[[control]]`, `[[value]]`, `[scripts]`, `[model]`, `[bucket]`, `[catch]` and `[[recovery]]` (see "What an attachment cannot be yet") | "The bracket" |
 | `[s_pins]` | one table, not beside `[hooks]`; beside it what `[hooks]` allows | "The quick coupler" |
 | `[bucket]` | one table, only with `[hooks]` or `[s_pins]` | "The bracket" |
+| `[catch]` | one table, only with `[hooks]` or `[s_pins]` | "The quick coupler" |
 | `[model]` | one | "The model" |
 | `[[lamp]]`, `[wipers]`, `[exhaust]`, `[warning_light]`, `[[tell_tale]]` | 64 lamps and 64 warning lamps, one each of the others | "Lamps, wipers and exhaust" |
 | `[[hose]]`, `[hose_look]` | 64 hoses, 64 m of them together, one look | "Hoses" |
@@ -321,12 +363,15 @@ The file's top level holds one plain key, `name`, text of 1 to 64 bytes, require
 | `[[driver]]` | 1 | "The driver" |
 | `[[screen]]`, `[[light_bar]]` | 1 screen, 16 bars | "The grade screen and light bars" |
 | `[[engine_voice]]`, `[[pump_voice]]`, `[[track_voice]]`, `[[klonk]]`, `[[horn]]`, `[[bed_voice]]`, `[[jolt_voice]]`, `[[drive_voice]]`, `[[ram_voice]]` | 1 each | "Voices" |
+| `[[loop_voice]]` | 4 | "Voices" |
 
 A table this guide does not list is refused. Rows may come in any order in the file except where a section says so: joints are read in order, and a joint's parent must be hung before it.
 
 #### Signals
 
 A unit row that produces values has named outputs, and another row's input names one as a signal, `"<unit>.<output>"`, such as `"blade_lift.value"` or `"drive.push"`. An input that takes a signal also takes a plain number, a constant, within that input's range. Each row's section lists its outputs, and "Signals and their order" below says when each is written in a tick.
+
+A condition is a signal that stands or does not: `"<unit>.<output>"` stands while the signal is at 0.5 or over, and `"not <unit>.<output>"` while it is under, such as `"engine.running"` or `"not switch.value"`. A panel's controls' `needs` and `prompts` and a panel's `lead` take one. On another player's copy of the machine it reads what the copy has: a toggle's latch, the engine's `running` and `rpm`, and a `[[value]]`, as the machine's owner streams them.
 
 ```toml
 [[ram]]
@@ -346,10 +391,10 @@ The rigid bodies, 1 to 33. The first is the root: its place and heading are the 
 | `origin` | [x, y, z] | [0, 0, 0] | Where the body's own frame stands in the item's frame at rest, its axes the item's. Every other position of the body stays in the item's frame; the origin matters to the walk surface, whose points are in the body's frame about it. Not on the first body, the root, whose frame is the item's. |
 | `part` | text, 1 to 64 bytes | none | The model's part that draws this body (needs `[model]`). Without a model a body is drawn as its boxes. |
 | `drawn` | `"body"` or `"joint"` | `"body"` | Where the part is drawn: where the body stands, or where the `[[joint]]` it hangs from stands it on its parent at the joint's angle, measured on the computer that runs the machine and as its owner sent it on everyone else's. A part drawn on its joint never shows the joint giving under a load or a copy's body settling, as a game loader's arm and bracket do not. Needs `part` and a hinge, slider or gimbal hanging the body. |
-| `mass` | 5 to 100000 kg | required | |
+| `mass` | 5 to 100000 kg | required, but none on a posed part | |
 | `roll_mass` | 5 to 100000 kg | the body's `mass` and every body without wheels hanging from it; on tracks the root's own `mass` | Only on a body with an `[[axle]]` or the root of a `[[track_pair]]`: the mass its wheels' or tracks' rolling resistance is reckoned on. Left out, a body on wheels rolls itself and everything without wheels of its own that hangs from it, an arm, a bucket or a bed; a loader whose arm the real machine carries on its front axle without that axle rolling it harder states its front's own mass. A container's load is added to either. On tracks the root rolls on its stated mass, or on its own mass where left out, as the game's dozer's hull does, and its load is added to either, the container's and what its bracket pins carries, as the game's excavator rolls on the whole machine and its bucket's load. |
 | `center_of_mass` | [x, y, z] | the shapes' own | Where the mass acts. Left out, the volume-weighted middle of its shapes. |
-| `inertia_box` | [x, y, z] half extents, each 0.01 to 20 m, or 1 to 32 boxes `{ box = [x, y, z], at = [x, y, z], rot_deg = [x, y, z] }` | none | The body's mass and inertia are those of a solid box of these half extents centred on its `origin`, or of the listed boxes together, each at its `at` in the item's frame and turned by its `rot_deg` as a shape's box is, taken about the centre of mass; the shapes then only collide. The list is the hauler's, a chassis box and a cab above and behind it; a turned box is the game's excavator's thumb, one box along its tines turned off the stick's line. Not beside `inertia`. |
+| `inertia_box` | [x, y, z] half extents, each 0.01 to 20 m, or 1 to 64 boxes `{ box = [x, y, z], at = [x, y, z], rot_deg = [x, y, z] }` | none | The body's mass and inertia are those of a solid box of these half extents centred on its `origin`, or of the listed boxes together, each at its `at` in the item's frame and turned by its `rot_deg` as a shape's box is, taken about the centre of mass; the shapes then only collide. The list is the hauler's, a chassis box and a cab above and behind it; a turned box is the game's excavator's thumb, one box along its tines turned off the stick's line. Not beside `inertia`. |
 | `inertia` | `"shapes"`, or [ix, iy, iz] each 0.01 to 10000000 kg m² | `"shapes"` | `"shapes"` works the inertia out from the shapes, then raises each principal moment under the body's mass times 0.2 m squared to that, a turn of at least 0.2 m radius of gyration: a thin rod's turn about its own length is otherwise near nothing, and a light body like that on a ram shakes the machine apart. A body none of whose moments is under it keeps its shapes' inertia as it is. Three numbers are the principal moments about the centre of mass along the body's axes, taken as written, as `inertia_box`'s are. |
 | `friction` | 0 to 2 | 0.6 | |
 | `damping` | `{ linear = 0 to 2, angular = 0 to 2 }`, each optional | 0.05 each | How fast its motion dies away on its own. |
@@ -361,9 +406,12 @@ The rigid bodies, 1 to 33. The first is the root: its place and heading are the 
 | `bears` | true or false, or `{ edge = 0.005 to 0.3 m, under_friction = 0 to 2 }`, each optional | false | Makes the body bear on the ground without cutting it, and the loose dirt does not push it, as the hauler's bed and the game's excavator's house and arm do. The table is `true` with its edge's half width (default 0.02, the game's excavator's house 0.25) and the friction its underside meets the ground at while the machine stands (default the ground's own, the game's excavator's house 0, as it hangs on its slew ring). Below. Not with `cut`. |
 | `meets` | array of body names | none | Bodies written before this one that it collides with. Every other pair of the machine's own bodies passes through each other, so an excavator's thumb, which closes on what its coupler holds, is named in the `meets` of a coupler written after it, as the game's excavator's thumb meets its coupler. Not a body it shares a joint with. |
 | `grip_friction` | 0 to 20 | none | The friction everything this body touches meets it at, in place of the two surfaces' own, as an excavator's thumb's tines grip a rock at 5. It grips only as hard as it presses, so an opened thumb holds nothing. It keeps the two surfaces' own against its own bodies it `meets`, the ground, a bucket, a blade, a machine's hull, any body that bears on the ground, the frame of a wheeled crusher or a screener, and another gripping body: another body with `grip_friction`, an excavator's thumb or a rock claw's jaws. |
+| `gripped` | true or false | true | `false`: no thumb, rock claw or body with `grip_friction` grips it, each meeting it at the two surfaces' own friction, as the game's wheeled crusher's frame, whose hopper rim held a thumb's tine at its grip. Not on a posed part, which is its carrier's body. |
 | `tool_coat` | true or false | true with `cut`, else false | The body's part, and everything hanging from it, wears the tool's dirt, what a cutting edge picks up from the ground it goes through, rather than the machine's. `true` is for a part that works the ground beside a tool without cutting itself, such as an excavator's coupler and its wedge, only on a body with a `part` and not with `cut`, whose part wears it already. `false` beside `cut` draws a cutting body as the machine is drawn, as the tipping trailer's bed and tailgate are. |
 | `grains` | true or false | false | Every part of the body meets the loose dirt, gravel and snow, its nose too. Not with a shape's own `grains`. |
-| `shape` | array of 1 or more shapes, below | required | What the body collides as. At most 64 boxes a body, a profile counting one box a panel. |
+| `shape` | array of 1 or more shapes, below | required, but a posed part may have none | What the body collides as. At most 64 boxes a body, a profile counting one box a panel, and a body's own and its posed parts' together. |
+
+A posed part, the child of a `posed = true` joint (below), is no rigid body of its own: its boxes are shapes of its carrier, the nearest body up its joints that hangs from no posed joint, moved with its joints. Its row has `name`, `origin`, `part`, `drawn`, `tool_coat`, `grains` and `shape` alone: `mass`, `roll_mass`, `center_of_mass`, `inertia_box`, `inertia`, `friction`, `damping`, `sleeps`, `solver`, `hull`, `nose`, `cut`, `bears`, `meets`, `grip_friction` and `gripped` are the carrier's and are refused on it, and no body `meets` it. The carrier's mass and centre of mass are its row's whatever its parts do; its inertia, where its row states none, is worked out from its one shape as it is built, its parts at their joints' starts, as the game's trailers' frame is with its jack's foot. Its shape is its own boxes, then each posed part's in the order of the `[[body]]` rows, and the boxes' `grains` count in that order. A body that cuts, one that bears where the ground meets it, the `[coupler]`'s and, on an item with a `[[tailgate]]`, the `[[container]]`'s carry no posed part.
 
 A shape is an inline table, a box, a profile or a hopper.
 
@@ -380,6 +428,10 @@ A box:
 | `sharpness` | 0.005 to 0.3 m | the body's `cut` | On a cutting body alone, the box's own edge half width where it is not the body's: a tooth's tip, the digging bucket's 0.01. |
 | `bevel` | 0.01 to 1 m | none | On a cutting body alone, with its own `sharpness`, on a box the ground meets: the run back from the box's +z end over which the ground and the grains meet it as a chisel, its two faces running in to an edge, as the game's teeth and lip plate are. Shorter than the box; such a box may be thinner than 2 cm. |
 | `cut_margin` | 0.01 to 0.125 m | none | On a cutting body alone: how far past the box it also cuts a cell while the tool yields, as the game's teeth do, so the ground stands clear of them. |
+| `carries` | [x, y, z] m/s, each -10 to 10 | none | A rock or a log lying on the box is carried at this velocity, in the item's frame, at the share the step script sets its body (`Body:carry`), as the game's wheeled crusher's shaking boards walk rocks down to its mouth: the physics drives what lies there toward that pace by the bodies' own friction, with no force of its own. Only on the game of the player working the machine. Needs a step script. |
+| `passes` | `["rocks"]`, `["grains"]` or both | none | What goes through the box, solid to everything else, as the game's wheeled crusher's plate across its hopper's mouth: `"rocks"`, every loose rock, on every player's game; `"grains"`, the loose dirt, gravel and snow on the game of the player working the machine, the box resting them on every other player's, whose copy of the container's load is that player's. `"grains"` needs `grains = true`. |
+| `radius` | 0 to 0.05 m, within the box's least half extent | 0.05, or half the least half extent where that is less | How far the physics rounds the box's edges, its convex radius. Left out, a thin plate keeps a core; the game's wheeled crusher's drawbar and stays are plain boxes rounded at 0.05. Not on a body that cuts or bears. |
+| `walk` | true or false | false | The walker stands on the box: a hull of the body's walk surface beside its model's fitted one, as the game's crusher's mouth plate is. |
 
 A profile, a curved plate built of flat panels, as a blade's face is:
 
@@ -435,7 +487,7 @@ shape = [
 
 ### Joints `[[joint]]`
 
-A joint lets its `child` body move against its `parent`. Write each joint after the joint its parent hangs from: a parent is the first body or the child of a joint written earlier. Every body but the first is the child of exactly one joint. A machine has at most 32 state slots, the positions its saves and other players' games carry: each hinge and slider counts one, each ram axis of a gimbal one, each articulation two, each `[[bogie]]` two and an oscillating `[[axle]]` one.
+A joint lets its `child` body move against its `parent`. Write each joint after the joint its parent hangs from: a parent is the first body or the child of a joint written earlier. Every body but the first is the child of exactly one joint. A machine has at most 32 state slots, the positions its saves and other players' games carry: each hinge and slider counts one, each ram axis of a gimbal one, each articulation two, each `[[bogie]]` two, an oscillating `[[axle]]` one, a `[[road_drive]]` one and each `[[value]]` one.
 
 | Key | Type and range | Default | Meaning |
 |---|---|---|---|
@@ -450,8 +502,11 @@ A joint lets its `child` body move against its `parent`. Write each joint after 
 | `start_deg` | within the stops, or -180 to 180 on a hinge that turns | 0; required where the stops do not hold 0 | A hinge's rest: where a new machine is built with this joint, where a respawn and a refused or outdated save stand it, and its ram's stroke there. The file still draws every position with every joint at 0, and the stops are still measured from 0, as the large loader's arm is level forward at 0 and stands at half its lower stop. Not on a gimbal or an articulation. |
 | `start` | within the stops | 0 | A slider's rest, the same. |
 | `axes` | array of 1 to 4 axes on a gimbal, of 2 on an articulation, below | required on a gimbal or articulation | |
+| `posed` | true or false | false | On a hinge, a slider or a gimbal: its child is a posed part of its parent's body, below. |
 
 Without a `[[ram]]` on it, a hinge or slider swings or slides free between its stops.
+
+A posed joint has no physics joint: it stands where its ram's stroke puts it, moving at the ram's rate and giving way to nothing, a gimbal at its rams' strokes and its set axes' values, and one without a ram stands at its start. Its child is a posed part (see Bodies), laid into its carrier's shape afresh whenever a part has moved 4 mm or turned about a degree since it was last laid, and drawn, read by scripts and sent to other players where it stands each tick. So a foot wound into the ground lifts what it is laid in as the physics pushes it out, the game's trailers' jack and its wheeled crusher's legs and pads. A joint that is not posed may not hang from a posed part, nor an articulation or a plane join one, and a posed joint is no articulation. Its ram has none of the keys that only mean something against a load (see Rams), `machine.joint_load` reads 0 on it, and `Body:bears` says whether its part stands on something. A posed part's contacts are its carrier's (`machine.contacts`, `machine.touching`).
 
 A hinge's stops need not hold the pose the file draws: an excavator's stick folds 35 to 165 degrees under its boom, never straight on along it, and its thumb swings 0 to 180, so the file draws the arm straight out, every member continuing the one above, and states the stops as the angles the arm really reaches, with a `start_deg` between them. The game builds such a hinge, one whose stops do not hold 0 or reach past 175 degrees, about the middle of its stops, so its limits stay within a half turn either way, and every angle you read or set is still the file's: `machine.joint`, `machine.joint_range`, `Ram:command`, a save and another player's game all read 100 where the stick stands at 100. A hinge whose stops hold 0 within 175 degrees is built as before. Such a hinge cannot be a container's `tip`, which pours past 2 degrees from 0, nor the hinge a gimbal set axis `reads` on a gimbal with `hard_stops`, whose stops are summed about the drawn pose, and a bracket's `release` may not lower it more than 175 degrees below the middle of its stops.
 
@@ -592,17 +647,20 @@ sill = true
 
 ### The engine `[[engine]]`
 
-The machine's engine, one a machine, cranked when a player takes its seat. Its revs are what the drive, the pump and the voices run off. Without a governor it holds its rated revs and lugs down under load; it idles while the drive's levers rest, and while a pump that names the drive has none of its rams' levers held, until the drive's `auto_idle_s` has passed since the last lever. On a `[[wheel_drive]]` it has no governor: its revs are read off the drive's gears, the speed and the pedal, as a converter and an automatic box turn them. On a `[[road_drive]]` it has no governor and no `power`: its revs are its driven wheels' spin through the gear it is in, and its push is the road drive's `engine_torque` at those revs.
+The machine's engine, one a machine, cranked when a player takes its seat, or, with `run`, while that signal stands at 0.5 or over, whoever sits where: a machine with no seat starts its engine so, from a switch at a `[[panel]]`. Its revs are what the drive, the pump and the voices run off. On a `[[hydrostatic_drive]]` without a governor it holds its rated revs and lugs down under load; it idles while the drive's levers rest, and while a pump that names the drive has none of its rams' levers held, until the drive's `auto_idle_s` has passed since the last lever. On a `[[wheel_drive]]` it has no governor: its revs are read off the drive's gears, the speed and the pedal, as a converter and an automatic box turn them. On a `[[road_drive]]` it has no governor and no `power`: its revs are its driven wheels' spin through the gear it is in, and its push is the road drive's `engine_torque` at those revs. With no drive it has no governor and no `power`, which only a drive puts down: it idles while it runs, or with `revs` settles toward that share of the way from `idle_rpm` to `rated_rpm`, as a governor settles revs, so a pump or a voice on it hears an engine working.
 
 | Key | Type and range | Default | Meaning |
 |---|---|---|---|
 | `name` | id | required | |
-| `seat` | the seat's name | required | |
+| `seat` | the seat's name | none | The seat whose taking cranks it. |
+| `run` | a signal, 0 to 1 | none | In place of a `seat`, never beside one: the engine cranks when this rises to 0.5 and stops when it falls under, such as a panel switch's `"switch.value"`. A control it reads works with the engine off, as it has to. |
+| `revs` | a signal, 0 to 1 | 0 | With no drive and no governor: the share of the way from `idle_rpm` to `rated_rpm` the running engine's revs settle toward, such as a `[[value]]` the step script spins up. |
 | `start_s` | 0 to 5 s | 0.45 | How long the starter cranks. |
 | `idle_rpm` | 300 to 5000 | 900 | Under `rated_rpm`. |
 | `rated_rpm` | 500 to 10000 | 2200 | |
-| `power` | 1000 to 2000000 W | required; none on a road drive | The engine's power at the tracks or the wheels. |
-| `governor` | table, below | none | The revs a speed range picks, raised as the drive pushes. Not on a wheel drive. |
+| `power` | 1000 to 2000000 W | required on a hydrostatic or wheel drive; none otherwise | The engine's power at the tracks or the wheels. |
+| `governor` | table, below | none | The revs a speed range picks, raised as the drive pushes. Not on a wheel drive or a road drive. |
+| `flood` | `{ at = [x, y, z], half = [x, y, z] }`, both required, each half 0.01 to 10 m | none | The box the engine draws its air from, its middle `at` in the item's frame and turning with the first body: water over it stalls the engine, a box whole under in 3 s and one half under in 20, as the game's machines' engines do; out of the water it dries in 10 s, and water over less than a tenth of it is no flood. Without it the engine never floods. The game's wheeled crusher's is `{ at = [0.0, 0.845, 0.75], half = [0.35, 0.075, 0.8] }`. |
 
 `governor`:
 
@@ -615,7 +673,7 @@ The machine's engine, one a machine, cranked when a player takes its seat. Its r
 | `demand_free` | 0 to 2 | 0 | The demand under which the revs stay the range's own. Under `demand_full`. |
 | `demand_full` | 0.01 to 2 | 0.5 | The demand at which `load_rpm` is whole. |
 
-`demand` comes with `load_rpm`, `demand_free` or `demand_full`, and any of those needs `demand`.
+`demand` comes with `load_rpm`, `demand_free` or `demand_full`, and any of those needs `demand`. An engine has a `seat` or a `run`, or nothing would start it, and never both: it is started from its seat or by a signal.
 
 Outputs: `rpm`, the revs; `running`, 1 while the engine runs and 0 otherwise. On a wheel or road drive `rpm` is written after the physics, so a step script reads last tick's revs and a render or cab script this tick's.
 
@@ -632,7 +690,7 @@ governor = { range = "range.position", range_rpm = [1300, 1800, 1800], load_rpm 
 
 ### Controls `[[control]]`
 
-The seat's controls. Each axis, hold, press or toggle is a row of the player's bindings: it shows on the Controls page, where a player can rebind it, and takes one of the item's 32 control channels in the file's order. A select is the game's own Speed range rows and takes no channel. Controls need a seat, or `[hooks]` or `[s_pins]`: an attachment's controls are the seat's of the carrier its bracket or its S70 coupler pins, the game's large loader's or excavator's or an item's (see "Hooks" and "S pins"), and an attachment has no select. Every axis, hold, press and toggle reads 0 while the engine does not run, an attachment's while its carrier's engine does not run or it stands let go.
+The seat's controls, and a panel's. Each axis, hold, press or toggle is a row of the player's bindings: it shows on the Controls page, where a player can rebind it, and takes one of the item's 32 control channels in the file's order. A select is the game's own Speed range rows and takes no channel. A control needs something to work it: a seat, a `[[panel]]` that names it, or `[hooks]` or `[s_pins]`, an attachment's controls being the seat's of the carrier its bracket or its S70 coupler pins, the game's large loader's or excavator's or an item's (see "Hooks" and "S pins"); an attachment and a machine without a seat have no select. Every axis, hold, press and toggle reads 0 while the engine does not run, an attachment's while its carrier's engine does not run or it stands let go; a panel's control reads whatever the engine does, since it may be what starts it, though a ram it asks still moves only while its pump's engine runs.
 
 | Key | Type and range | Default | Meaning |
 |---|---|---|---|
@@ -641,6 +699,8 @@ The seat's controls. Each axis, hold, press or toggle is a row of the player's b
 | `label` | text, 1 to 64 bytes | required, not on a select | What the Controls page shows. |
 | `ends` | two texts, 1 to 64 bytes each | none | An axis's two ends as the Controls page names them, the negative end first. Only on an axis. |
 | `key`, `pad`, `stick` | a text, or an array of two texts, 1 to 64 bytes each | none | The control's default bindings on the keyboard and mouse, a gamepad, and joysticks and wheels; two texts are two bindings. A device left out is unbound until the player binds it. |
+| `needs` | a condition | none | Only on a control a `[[panel]]` works: it is worked there only while the condition stands (see "Conditions" under "Signals"). While it does not, Use on it and an ask of it from another player do nothing, an axis or a hold reads 0 and a toggle keeps its latch; Use still lands on it, so its prompt can say why. |
+| `prompts` | 1 to 8 tables, `{ when, text }` | none | Only on a control a `[[panel]]` works: what the caption says there, the first row whose `when` stands, `when` left out always standing. `when` is a condition or an array of up to 4 that must all stand; `text` one line of 1 to 64 bytes with no control character, or on an axis an array of two, its ends' in `ends`' order. The line is the key and the text, and the text alone while the control's `needs` does not stand; an axis's reads as a trailer's crank does, the plus key and the positive end's text, then the minus key and the negative end's. With none standing the caption says the `label`. |
 | `like` | the id of one of the game's own controls, 1 to 64 bytes | none | In place of `key`, `pad` and `stick`: the control follows that control's bindings, the defaults and the player's own rebinding of it, on each device until the player binds this control itself there; reset, it follows again, and the two are never a conflict. An attachment's control that follows a control of its carrier's takes its keys, buttons and axes while the carrier pins it: they work the attachment's control and not the carrier's, so a claw's `like = "excavator.thumb"` closes its jaws and leaves the game excavator's thumb still, and an item carrier's control bound to any of the same keys, such as crawler_excavator's Thumb, still on those keys, its own other keys working it as before, until the player binds the attachment's control itself off them or it is let go. Of the same kind, an axis's for an axis, a press's for a press or a toggle and a hold's for a hold, and not a travel control such as `machines.drive` or `machines.steer`. `like = "machines.slew"` follows the Attachment lever. An id the game has not got refuses the mod, naming it. |
 
 Output: `value`, the control's value.
@@ -693,6 +753,46 @@ Which joystick stands for `left`, `right`, `wheel` and the rest is the player's:
 
 A text that does not read is not a refusal: that device is left unbound, with a line in the log. A key the game's own controls use works both at once, and the Controls page marks the conflict. The gamepad's right stick is the exception: in the item's seat, a control on `RS x` or `RS y` with nothing held before it takes the stick from the camera, while one with a button held before it, `"LB + RS y"`, leaves the camera the stick while that button is up.
 
+### The panel `[[panel]]`
+
+A place on the machine where a player on foot works some of its controls: a crusher's control box, a pump's switch. Standing within its `reach` across the ground, and within its `reach_up` up or down, a player works a press or a toggle with Use, each one a thing Use offers there in the panel's order, Next action stepping between them, the prompt saying the control's `prompts` or its `label`, a toggle's with "on" or "off" after it. A machine's panels come first panel first: the first whose `lead` stands, else the one the player stood nearest, which keeps the lead until another stands 0.3 m nearer, so a player between two, or a frame its legs lift, does not swap what a press takes; the rest follow in the file's order, and machines by their nearest panel in reach. The panel's one axis or hold with the Trailer jack keys, as at a trailer's jack, the nearer of the two taking the keys where a jack's crank is in reach too. The machine holds what is worked there: a toggle stays latched after the player walks off, and an axis or a hold goes back to rest as soon as nobody holds it. On a machine with a seat a panel's control also works from the seat, reading whichever of the two is further from rest, a toggle on while either has it on. In a session any player works it, the peer that runs the machine taking the press or the lever from the player's walker standing within its reach. Up to 4 a machine.
+
+Next action has no key on the keyboard until a player binds one, so a second press or toggle on one panel is out of most players' reach. Give each its own panel at the button it is drawn at, half a metre or more apart: the nearer one takes Use, as the crusher's `box` and `button` do once it runs, or the one whose `lead` stands.
+
+| Key | Type and range | Default | Meaning |
+|---|---|---|---|
+| `name` | id | required | |
+| `body` | a body's name | the first | The body the panel is on. |
+| `at` | [x, y, z] m, in the item's frame | required | Where the panel stands, measured from as the reach is. |
+| `reach` | 0.3 to 5 m | 1.5 | How near a player stands to work it, across the ground. |
+| `reach_up` | 0.5 to 5 m | 2.5 | And up or down: the game's crusher's side panel's 2.5, its crank's 2.0. |
+| `controls` | 1 to 8 control names | required | The controls it works, each an axis, a hold, a press or a toggle, and each on this one panel. At most one axis or hold a panel, since the walker's Trailer jack keys work one held control at a panel for now, and at most 24 toggles on all the panels together. |
+| `lead` | a condition | none | While it stands, Use offers this panel first of the machine's wherever the player stands, the first in the file's order where several stand: the crusher's control box while it is stopped, since its button waits on the engine. |
+
+A machine with no seat, `[hooks]` or `[s_pins]` has every control on a panel, since nothing else could work it.
+
+```toml
+[[control]]
+name = "switch"
+label = "Engine"
+kind = "toggle"
+
+[[control]]
+name = "lift"
+label = "Feeder lift"
+kind = "axis"
+
+[[panel]]
+name = "box"
+body = "frame"
+at = [1.2, 1.1, -2.0]
+controls = ["switch", "lift"]
+
+[[engine]]
+name = "engine"
+run = "switch.value"
+```
+
 ### The travel mix `[[filter]]`
 
 A filter mixes one stick's throttle and steer into a left and a right track lever, as the game's dozer drives, on the player's stick dead band.
@@ -712,6 +812,23 @@ throttle = "throttle.value"
 steer = "steer.value"
 ```
 
+### Values `[[value]]`
+
+A number of the machine's own that its step script sets and everything else reads: other rows as a signal, every script by its handle and every other player's game, as its owner's, as a joint's position goes to them. It is how a law the script keeps reaches the rest, such as a crusher's shaft spinning up with its engine, which the engine's revs, the render script's animation and its sounds all follow.
+
+It holds what the step script last set (`Value:set`), 0 when the machine is built, when it is stood again and once its step script stops. Between two of another player's updates its value is blended as a joint's position is, so on their games a value set from 0 to 1 passes through the numbers between: a script that keeps a flag in one reads it with a threshold, `> 0.5`, never `== 1`. A save keeps it, and a load, like another player taking the machine over, goes on from it: the step script starts afresh, `start("load")` or `start("taken")`, with the value where it stood, so a script that wants it from rest sets it again there, as the example crusher's sets its `shaft` on a load. A machine with a value has a step script. Each value takes one of the machine's 32 state slots (see "Joints").
+
+| Key | Type and range | Default | Meaning |
+|---|---|---|---|
+| `name` | id | required | What scripts name it by, `machine.value(name)`, and its signal's unit. |
+
+Outputs: `value`, the number, -1000 to 1000.
+
+```toml
+[[value]]
+name = "shaft"
+```
+
 ### The pump `[[pump]]`
 
 The hydraulic pump on the engine, which the rams that name it draw on. One a machine. It asks nothing while its engine does not run.
@@ -729,14 +846,14 @@ Outputs: `ask`, 0 to 1, how much of its rams' flow the levers ask together; `sta
 
 ### Rams `[[ram]]`
 
-A hydraulic ram on one joint axis: a hinge, a slider or a gimbal's ram axis by `<joint>.<axis>`. One ram an axis. A ram moves its joint at up to its rate and stalls where the load reaches its relief. A ram that names a pump is worked by its `ask`, or this tick by its step script's `Ram:ask`; a ram with no pump is a closed column of oil that only holds where it stands, unless a `[drawbar]`'s `outlets` names it, when the carrier's rear outlets work it while the item is coupled. An attachment's rams name no pump and are fed by the pump of the carrier that pins it: each is worked by its `ask` or its step script while the carrier's engine runs, at the carrier's seat's Hydraulic speed, and holds where it stands while that engine is off or the attachment stands let go. A ram with neither `relief` nor `force` with `lever` is a hold: it stands at no relief valve, as the blade's angle ram below, its spring and its `machine.joint_load` taken at 10000000 N m, or N on a slider, and its pump's `stall` leaves it out; a stated relief always stalls, at any figure.
+A hydraulic ram on one joint axis: a hinge, a slider or a gimbal's ram axis by `<joint>.<axis>`. One ram an axis. A ram moves its joint at up to its rate and stalls where the load reaches its relief. A ram that names a pump is worked by its `ask`, or this tick by its step script's `Ram:ask`; a ram with no pump is a closed column of oil that only holds where it stands. Two `pump` words name no `[[pump]]`. `pump = "outlets"`: the rear outlets' spool of the carrier whose pin holds the item's `[tow_eye]` works it while the item is coupled, up past 0 raising it at its rate and down lowering it, as the game's tipping trailer's tip ram, stalling at its relief, and let go or set down it holds where it stands; one such ram an item, on a hinge or a slider with stops, with no `ask`. `pump = "hand"`: a hand works it where it stands, a screw jack or a hand pump, at its rate times its `ask` whether or not any engine runs, stalling at its relief and holding where it stands at rest; its `ask`, if it has one, is any signal, such as a control on a `[[panel]]` that a player on foot works, and its step script's `Ram:ask` works it too, at a gain of 1 where it names none. Neither takes `brake`, `rise_s`, `grip_hold_deg`, `own_flow`, `revs` or a float key, and neither is an attachment's. An attachment's rams name no pump and are fed by the pump of the carrier that pins it: each is worked by its `ask` or its step script while the carrier's engine runs, at the carrier's seat's Hydraulic speed, and holds where it stands while that engine is off or the attachment stands let go. A ram with neither `relief` nor `force` with `lever` is a hold: it stands at no relief valve, as the blade's angle ram below, its spring and its `machine.joint_load` taken at 10000000 N m, or N on a slider, and its pump's `stall` leaves it out; a stated relief always stalls, at any figure.
 
 | Key | Type and range | Default | Meaning |
 |---|---|---|---|
 | `name` | id | required | What scripts name it by, `machine.ram(name)`. |
 | `joint` | a hinge's or slider's name, or `<joint>.<axis>` of a gimbal's ram axis | required | Not a set axis. On a hinge that `turns`, the ram turns it all the way round. |
-| `pump` | the pump's name | none | |
-| `ask` | a signal, -1 to 1 | none | How hard the ram is asked, a share of its rate, times the seat's Hydraulic speed. Needs `pump`, or `[hooks]` or `[s_pins]`. |
+| `pump` | the pump's name, `"outlets"` or `"hand"` | none | What feeds it, above. |
+| `ask` | a signal, -1 to 1 | none | How hard the ram is asked, a share of its rate, times the seat's Hydraulic speed, or for a hand ram its rate alone. Needs `pump`, or `[hooks]` or `[s_pins]`; not on an outlets ram. |
 | `revs` | `{ rise, strain }`, each 0 to 1 | none | While the ram is raised, the share of idle to rated revs the engine's readout holds at a full lever, plus `strain` more at its relief. Needs `pump` and a `[[wheel_drive]]`. |
 | `rate_deg` | 0.1 to 360 degrees a second | required on a hinge or gimbal axis | Its speed at a full ask. |
 | `rate` | 0.001 to 10 m/s | required on a slider | |
@@ -754,6 +871,8 @@ A hydraulic ram on one joint axis: a hinge, a slider or a gimbal's ram axis by `
 | `own_flow` | true or false | false | A ram on a circuit of its own beside its pump's `power`, as an excavator's swing and thumb: it is never slowed by the share, and its draw still loads the engine. Needs a `pump` that states `power`. |
 | `rise_s` | 0 to 5 s | 0 | The spool: how long its lever, its `ask` or its step script's `Ram:ask`, takes to travel from rest to full, and back, before the rate and the seat's Hydraulic speed take it, so a lever snapped open or let go spreads the arm's start and stop, as an excavator's boom, stick and bucket do at 0.15 s. 0 follows the lever at once. While the engine is stopped the lever closes over it. Needs `pump`. |
 | `grip_hold_deg` | 0 to 20 degrees | 0: none | On a hinge: the grip hold of an excavator's thumb. While its lever closes it and it has stopped against what it grips, the ram marks this many degrees past where the hinge stands; let go, it keeps closing toward that mark at up to its rate and stops there, so a rock that shifts is followed a little and a rock taken away leaves it that far on. Pushing the lever open, or closing it on nothing, ends the hold, and it waits while the engine is off. Positive is the hinge's growing angle, toward its `max_deg`, which caps the mark. Whether each ram grips is sent to the other players' games. Needs `pump`; not with `brake` or a float key, nor on a hinge that `turns`. A machine takes it on at most 24 rams. |
+
+On a posed joint a ram is its stroke and its rate alone: it goes where it is asked and is never stopped by a load, so `relief`, `force`, `lever`, `inertia`, `load`, `hung_reach`, `float_relief`, `float_carry`, `float_damping`, `damping`, `yields`, `brake` and `grip_hold_deg` are refused on it.
 
 ```toml
 [[ram]]
@@ -891,7 +1010,7 @@ compact_depth = 0.6
 
 Wheels on axles, the game's own soil contact for a wheeled machine: each wheel bears on the ground, packs it, shears it and rolls. A machine rolls on its tracks or on its axles, not both. An axle is a pair of wheels across a body; a bogie is a walking beam each side over two axles of one body, which turns until its two wheels carry alike, as the hauler's tandem does. One tyre-mounted axle may oscillate, as the wheel loader's rear axle does: rigid between its tyres, it turns on a pin along the machine so both tyres stay down on rough ground. Without a `[[wheel_drive]]` the wheels have no drive or brake and roll free.
 
-The springs are set from where the machine's weight stands between its two axle lines: each axle that is no bogie's is a line, and each bogie is one line half way between its axles. A machine on axles has exactly two lines; a towed one, with `[drawbar]`, one (see "The drawbar"). Each wheel's spring carries its line's share over the line's wheels, standing level and empty.
+The springs are set from where the machine's weight stands between its two axle lines: each axle that is no bogie's is a line, and each bogie is one line half way between its axles. A machine on axles has exactly two lines; a towed one, with `[tow_eye]`, one (see "The tow eye"). Each wheel's spring carries its line's share over the line's wheels, standing level and empty.
 
 An item whose first axle is a strut axle under the root is put down with its root's origin at the height a game machine on those struts stands at rest: the wheel's radius, plus the strut's travel, less how far the spring sags under its share, less the axle's height on the root. One whose first axle is tyre-mounted is put down as the game's wheel loader is: the wheel's radius, less how far the tyre gives under its share, less that axle's height in the item's frame.
 
@@ -918,6 +1037,7 @@ An item whose first axle is a strut axle under the root is put down with its roo
 | `color` | [r, g, b], each 0 to 1 | dark grey | The tyres' colour: the model's `tyre` slot, and the game's own wheels where no model draws them. Not with `[model] station_color`. |
 | `rolling_resistance` | 0 to 0.3 | 0.03 | The drag of rolling, as a share of the weight the wheels carry. |
 | `compact_depth` | 0.02 to 2 m | 0.3 | How deep the machine's weight packs the ground under it. |
+| `brake_torque` | 1 to 1000000 N m | 3000 | Only beside `[tow_eye]`: the brake on each tyre, which its carrier's brake works while it is coupled and which is held on whole set down. A driven machine's brakes are its drive's. |
 
 Each `[[axle]]` is one pair, the right wheel (-x) first. The wheels are numbered body by body: a body's axles in the order its rows come, and the bodies in the order of their first row, so a wheel loader whose front axle comes first has its front pair first even on a rear root.
 
@@ -1230,7 +1350,7 @@ servo = { drives = "boom_ram", keeps = "bucket_ram", slows = "stick_ram", swing 
 
 ### The hitch `[[hitch]]`
 
-A pin hitch, which the game's trailers' drawbar eyes couple to, and every item's `[drawbar]`. One a machine, which needs a seat. In a session, a player who is not the host asks the host for a trailer standing within `ask_reach` of the pin, and the host takes it back once none of that player's machines is within `keep_reach`.
+A pin hitch, which the game's trailers' drawbar eyes couple to, and every item's `[tow_eye]`. One a machine, which needs a seat. In a session, a player who is not the host asks the host for a trailer standing within `ask_reach` of the pin, and the host takes it back once none of that player's machines is within `keep_reach`.
 
 | Key | Type and range | Default | Meaning |
 |---|---|---|---|
@@ -1242,8 +1362,8 @@ A pin hitch, which the game's trailers' drawbar eyes couple to, and every item's
 | `couple` | a signal, 0 to 1 | required | Its rise past 0.5 couples the trailer standing at the pin, or sets down the one it has. |
 | `brake` | a signal, 0 to 1 | required | How hard the trailer is braked while the seat is taken; with the seat empty it is braked as `unseated` says. |
 | `unseated` | `"whole"` or `"brake"` | `"whole"` | With the seat empty, the trailer braked whole, as the game's dozer brakes it, or by `brake` as when the seat is taken, as the game's articulated hauler and truck brake it with their rear wheels. |
-| `outlet` | a signal, -1 to 1 | none | The rear outlets' spool a coupled tipping trailer's ram, or a drawbar item's `outlets` ram, works off: up past 0 raises its bed, down lowers it, while the engine runs. The radial menu's Rear hydraulics run works it too. |
-| `takes` | a list of `"trailer"`, `"bale_trailer"`, `"forward_station"`, `"wheeled_crusher"` and `"screener"`, each once | the first three | What the pin takes of the game's trailers: the station board shows those as hitched by driving up to them, and a site that starts the machine with one on its pin must name one it takes. A mod's trailer, an item with `[drawbar]`, goes on every pin whatever this names. The truck's pin takes the first three; the articulated hauler's and the big loader's take all five. |
+| `outlet` | a signal, -1 to 1 | none | The rear outlets' spool a coupled tipping trailer's ram, or a towed item's `pump = "outlets"` ram, works off: up past 0 raises its bed, down lowers it, while the engine runs. The radial menu's Rear hydraulics run works it too. |
+| `takes` | a list of `"trailer"`, `"bale_trailer"`, `"forward_station"`, `"wheeled_crusher"` and `"screener"`, each once | the first three | What the pin takes of the game's trailers, and of the mods' trailers those whose `[tow_eye] like` it names: the station board shows those as hitched by driving up to them, and a site that starts the machine with one on its pin must name one it takes. It does not decide what Hitch couples: the pin couples any trailer whose eye stands within reach of it, as the game's pins do. The truck's pin takes the first three; the articulated hauler's and the big loader's take all five. |
 
 Output: `coupled`, 1 while a trailer is coupled and 0 otherwise.
 
@@ -1258,61 +1378,57 @@ couple = "attach.value"
 brake = "drive.brake"
 ```
 
-### The drawbar `[drawbar]`
+### The tow eye `[tow_eye]`
 
-A drawbar makes the item a towed machine, the other side of a pin hitch, as the game's trailers are: every pin couples it, the game's machines' and every item's `[[hitch]]`, by its eye, draws it onto the pin and sets it down, and its carrier's brake brakes its tyres while it is coupled. Set down it stands on its tyres and its jack, whose leg a player on foot winds at its crank with the Trailer jack keys, and which winds itself up once it is coupled; a site's row and a respawn stand it as the game's trailers stand, its leg wound to the ground under the jack. The figures are the game's trailer files' `[frame]` keys and meanings, every position in the item's frame. The drawbar's box and the jack's foot are laid in the frame's shape after its own shapes, the foot as far down as the leg stands; the frame bears on soft ground as a hull only while the leg is wound up.
+A tow eye makes the item a towed machine, the other side of a pin hitch, as the game's trailers are: a pin couples it, the game's machines' and every item's `[[hitch]]`, by its eye, draws it onto the pin and sets it down, and its carrier's brake brakes its tyres while it is coupled. It is only the eye: everything else a trailer has is the item's own rows. A drawbar is a box in the frame's `shape`; a jack is a foot body on a slider moved by a `[[ram]]` with `pump = "hand"`, asked by an axis on a `[[panel]]` at the crank, and wound up once coupled by a step script reading `machine.coupled()`, and the eye's `jack` names that slider so a set-down winds it to the ground; a tipping bed is a body on a hinge with a `[[container]]` that tips on it and a `[[ram]]` with `pump = "outlets"` (see "Rams"). The figures are the game's trailer files' `[frame]` keys and meanings, in the item's frame.
 
-The drawbar is on the root, the frame, which states its `center_of_mass` (the foot moves in its shape) and neither cuts nor bears. The item stands on one axle line, one `[[axle]]` or one `[[bogie]]`'s two, tyre-mounted on the frame, with the game's trailers' convention: the frame's origin stands on the ground under the middle of its axle line, so the line is at z 0 and its hubs the tyres' `radius` up, each within 1 mm. Its tyres are rated each tick on the weight the eye, while it is coupled, or the jack's foot, set down, leaves them, every body weighing at its centre of mass and a container's load at its load point, and braked at its `brake_torque`; nothing drives them. Beside the drawbar an item has `name`, `[model]`, `[[body]]`, `[[joint]]`, `[[ram]]`, `[[container]]`, `[wheels]`, `[[axle]]`, `[[bogie]]` and `[[recovery]]` alone: never a `[[seat]]`, since a coupled machine is worked from its carrier's seat, nor a `[[track_pair]]`, since it stands on its tyres. A tipping bed is a body on a hinge from the frame, a `[[container]]` on it that tips on that hinge, and a `[[ram]]` on the hinge that `outlets` names. Its leg is kept in its saves and sent to the other players.
+`[tow_eye]` replaced the `[drawbar]` of the game's release of 2026-12-18: an item with a `[drawbar]` is refused, naming `[tow_eye]`. Its jack is now a body on a slider `[[joint]]` worked by a `[[ram]]` with `pump = "hand"` or `pump = "outlets"`, as above.
 
-A drawbar item is at the forward station among the trailers, by its `name`: ordered, it is delivered standing beside the station as the game's trailers are, at their delivery price, and sent back as they are. Every pin takes it, whatever a `[[hitch]]`'s `takes` names. A site's or a scenario's `[[attachment]]` row of its id stands it, and a carrier's row starts it coupled on its pin by naming the item's id as its `trailer`, where the game's trailer is `trailer = "hitched"`. `examples/tipping_trailer` is the game's tipping trailer written so, and the place to start a trailer of your own.
+The eye is on the root, the frame. The item stands on one axle line, one `[[axle]]` or one `[[bogie]]`'s two, tyre-mounted on the frame, with the game's trailers' convention: the frame's origin stands on the ground under the middle of its axle line, so the line is at z 0 and its hubs the tyres' `radius` up, each within 1 mm. Its tyres are rated each tick on the weight the eye leaves them, every body weighing at its centre of mass and a container's load at its load point, and braked at `[wheels] brake_torque`; nothing drives them. A site's row, a delivery and a respawn set it down as the game sets its trailers down, every joint at its `start`: with a `jack`, that slider wound down to meet the ground under its foot and the frame pitched onto it as the game's trailer stands on its jack, else level on its tyres, and it settles from there on whatever its bodies stand on. The stand reads the jack's foot off the jack body's boxes as they stand at the slider's 0, and the drawbar's front underside, which it stands the nose on where the ground rises under it, off the frame's box reaching furthest forward. While the eye stands too high or too low for a pin, the prompt says to retract or extend its support leg, as it says of the game's trailers; the crank, its motion and its prompt stay the item's own rows. Beside the eye an item may have any row but a `[[seat]]`, since a coupled machine is worked from its carrier's seat, which runs it, and a `[[track_pair]]`, since it stands on its tyres; with `[hooks]` or `[s_pins]` it is an attachment, and never towed.
+
+A towed item is at the forward station among the trailers, by its `name`: ordered, it is delivered standing beside the station as the game's trailers are, at their delivery price, and sent back as they are. It is `like` one of the game's trailers, and the pins that take that trailer take it: the station shows it as hitched by driving up on those carriers, and a carrier's row may start it coupled only on one of them. Hitch itself couples it on any pin its eye stands within reach of, as it does the game's trailers. A site's or a scenario's `[[attachment]]` row of its id stands it, and a carrier's row starts it coupled on its pin by naming the item's id as its `trailer`, where the game's trailer is `trailer = "hitched"`. `examples/tipping_trailer` is the game's tipping trailer written so, and the place to start a trailer of your own.
 
 | Key | Type and range | Default | Meaning |
 |---|---|---|---|
-| `eye` | [x, y, z], z over 0 | required | The drawbar's eye, on the pin when coupled. |
+| `eye` | [x, y, z], z over 0 | required | The eye, on the pin when coupled. |
 | `reach` | 0.01 to 2 m | 0.3 | How far the eye may stand off the pin across the ground and still couple. |
-| `reach_y` | 0.01 to 2 m | 0.5 | And up or down, which the jack's leg is wound to match. |
-| `draw_rate` | 0.01 to 5 m/s | 0.5 | How fast a coupling draws the eye onto the pin across the ground; up or down it goes at `leg_rate`. |
+| `reach_y` | 0.01 to 2 m | 0.5 | And up or down. A coupling draws it up or down onto the pin at 0.10 m/s. |
+| `draw_rate` | 0.01 to 5 m/s | 0.5 | How fast a coupling draws the eye onto the pin across the ground. |
 | `yaw_max_deg`, `pitch_max_deg`, `roll_max_deg` | 1 to 89 | 75, 30, 20 | The eye's turn on the pin each way. |
-| `drawbar_half`, `drawbar_at` | [x, y, z], each half 0.005 to 5 m | required | The drawbar's box, which a set-down stands the frame on where it stands higher than the foot, and the safety chain hangs from. |
-| `jack_half`, `jack_at` | [x, y, z], each half 0.005 to 5 m, `jack_at` z over 0 | required | The jack's foot, its centre with the leg wound up. |
-| `leg_travel` | 0.01 to 3 m | required | How far the leg winds down. |
-| `leg_rate` | 0.01 to 2 m/s | required | How fast it winds. |
-| `brake_torque` | 1 to 1000000 N m | required | The brake on each tyre: its carrier's brake works it while it is coupled, and it is held on whole set down. A driven machine's brakes are its drive's, so `[wheels]` has no brake. |
-| `outlets` | a `[[ram]]`'s name | none | The ram the rear outlets' spool of its carrier works while it is coupled, up past 0 raising it at its rate and down lowering it, as the game's tipping trailer's tip ram; it stalls at its `relief`, and let go or set down it holds where it stands. A ram with no `pump` or `ask`, on a hinge or a slider with stops, not a gimbal's axis or a joint that `turns`. |
-| `leg_part` | a part of the model | none | The jack's inner leg as the model draws it, slid down the frame by as far as the leg stands wound down, as the game's trailers draw theirs. It hangs from the model's root or from the frame's `part`, and no other row or body draws it. Needs `[model]`. |
+| `like` | `"trailer"`, `"bale_trailer"`, `"forward_station"`, `"wheeled_crusher"` or `"screener"` | `"trailer"` | The game's trailer whose pins take it: the game's machines' pins that take that trailer, and every `[[hitch]]` whose `takes` names it. The wheeled crusher's and the screener's eyes stand for the articulated hauler's and the big loader's higher pins, not the truck's. |
+| `jack` | a joint's name | none | The slider whose child is the leg the nose stands on set down: hanging from the root, its axis straight down, [0, -1, 0], from 0 wound up to its `max`, and nothing hanging from its child. |
 
 ```toml
-[drawbar]
+[tow_eye]
 eye = [0.0, 0.55, 4.05]
-drawbar_half = [0.08, 0.06, 0.85]
-drawbar_at = [0.0, 0.62, 3.20]
-jack_half = [0.10, 0.03, 0.10]
-jack_at = [0.0, 0.33, 3.55]
-leg_travel = 0.85
-leg_rate = 0.10
-brake_torque = 3000
-outlets = "tip_ram"
-leg_part = "jack_leg"
+reach = 0.3
+reach_y = 0.5
 ```
 
 ### The container `[[container]]`
 
-A load the machine carries in a hopper, as the game's articulated hauler carries its bed's: material poured, dug or tipped into it is held as a settled load that rides the body, weighs on it at its load point and pours over its open lip when the body tips, and a scenario's `fill` lays one in it at the start. One a machine, over the one `hopper` shape of its body, whose heights and lengths it takes, or a plain `box`. Without a `[[tailgate]]` or a `gate` its lip always pours; with one, only while the gate stands open.
+A load the machine carries in a hopper, as the game's articulated hauler carries its bed's: material poured, dug or tipped into it is held as a settled load that rides the body, weighs on it at its load point and pours over its open lip when the body tips, and a scenario's `fill` lays one in it at the start. One a machine, over the one `hopper` shape of its body, whose heights and lengths it takes, its own `hopper` or a plain `box`. Each takes one of the site's load slots, as a game hauler's bed does, and an order or a delivery past them is refused "this site has no room for another bed", or "another hopper" for a container with a `mouth`, as the game's crusher is. Without a `[[tailgate]]` or a `gate` its lip always pours; with one, only while the gate stands open.
 
-With `box` the load is the game's tipping trailer's plain box in place of a hopper: upright sides as wide as the floor, the front closed and the rear end the lip, the load weighing on the body at the box's middle. Its figures are in the item's frame with the body at rest; the body has no hopper shape, and the container states no `crown` or `load_rise`. Any item may carry one.
+With `box` the load is the game's tipping trailer's plain box in place of a hopper: upright sides as wide as the floor, the front closed and the rear end the lip, the load weighing on the body at the box's middle. Its figures are in the item's frame with the body at rest; the body has no hopper shape, and the container states no `crown` or `load_rise`. Any item may carry one, and a box may have a `mouth` as a hopper may.
 
 With `gate` the lip is closed by a tailgate that is a body of its own, hung from the container's body on a plain hinge whose child it is, as the game's tipping trailer's: the hinge starts at its `min_deg`, shut, and stands held there while the container's `tip` stands under `latch_deg`; past that it swings free to its `max_deg`, so the gate hangs plumb and opens as the body tips and is caught again as it comes down. The lip pours, and the load counts as tipped out, while the gate stands more than `open_deg` off its `min_deg`. It needs `tip`, and no ram goes on its hinge. `latch_deg` stands under the tip hinge's `max_deg`, or the gate would never unlatch, and `open_deg` under the gate hinge's travel from `min_deg` to `max_deg`, or the lip would never pour. A hopper or a box takes one.
+
+With `hopper` the container states its own hopper's figures, the same keys as a body's `hopper` shape but `thickness`, and the body needs no hopper shape: the load lies in that hopper while the plates it rests on are boxes of the body you lay yourself, so a hopper whose walls are not the hauler bed's plates, a funnel with sloping ends or flared boards, carries a load. Its `front_z` end is a wall leaning out up to 75 degrees (`front_lean_deg`), its `lip_z` end a chute climbing `lip_rise` to the lip, and the two ends may run either way along z. The game's wheeled crusher's funnel is `floor_half_width = 0.85, rail_half_width = 1.39, floor_y = 2.40, knee_y = 2.89, rail_y = 3.09, front_z = -0.55, chute_z = 0.55, lip_z = 1.80, lip_rise = 0.69, front_lean_deg = 61.1013`, with `crown` and `load_rise` left at 0.
+
+With `mouth` the hopper or the box has a hole in its floor: the settled load drains out of it as loose material falling under the opening, the game's wheeled crusher's hopper draining into its jaw. It drains at `draw_lps`, what lies over the opening first and then the rest as it slides down to it, the opening's own loose material made a little under `at` across its span. It drains only while its `into` `[[intake]]` runs, at the share it runs at, and holds back while that intake's box and what waits to fall hold a tenth of a cubic metre, so it never floods a stopped or choked intake. A container with a mouth never pours over its lip, so it neither tips nor takes a gate, and what was drained before the intake stopped still falls. Its load is mixed as the game's crusher's hopper is: in each column a material laid joins the layer of that material already there, wherever it stands in the stack, so a hopper fed gravel, then sand, then gravel again holds one layer of each rather than three stripes, and the later gravel can come out of the mouth with the first, before the sand. Leave the opening free of shapes that meet grains, or lay one there that `passes` them, as the game's crusher's plate: the material falls through it. The game of the player working the machine drains it; nothing of it is saved.
 
 | Key | Type and range | Default | Meaning |
 |---|---|---|---|
 | `name` | id | required | What a ram's `load` names it by. |
-| `body` | a body's name | required | The body with the hopper shape. |
-| `crown` | 0 to 5 m | required with a hopper | How high over the rails the load may heap before it sheds. The game's articulated hauler takes 1.02 m, the crown of gravel at repose over its bed's half width. |
-| `load_rise` | 0 to 5 m | required with a hopper | Where the load's weight and its knocks act: at the middle of the hopper as though its top stood this far over the rails. The game's articulated hauler takes 0.5 m. |
+| `body` | a body's name | required | The body with the hopper shape, or whose frame its own `hopper` or `box` stands in. |
+| `crown` | 0 to 5 m | required with a body's hopper shape, 0 with its own `hopper` | How high over the rails the load may heap before it sheds. The game's articulated hauler takes 1.02 m, the crown of gravel at repose over its bed's half width. |
+| `load_rise` | 0 to 5 m | required with a body's hopper shape, 0 with its own `hopper` | Where the load's weight and its knocks act: at the middle of the hopper as though its top stood this far over the rails. The game's articulated hauler takes 0.5 m. |
 | `metal` | true or false | false | Whether a stone landing in it rings a steel plate. |
 | `tip` | a hinge's name | none | The hinge the body tips on: the load counts as tipped out while it stands past 2 degrees. Its child must be the container's body. |
 | `box` | `{ half_width, floor_y, top_y, front_z, rear_z }`, all required | none | The plain box's inside: `half_width` either side, the floor's top at `floor_y` and the sides' at `top_y`, from `rear_z`, the lip, to `front_z`, each run at least 0.05 m. In place of the body's hopper. |
 | `gate` | `{ joint, latch_deg, open_deg }`, a hinge and 0.1 to 90 degrees each, all required | none | The tailgate's hinge, the tip under which it is held shut and how far open it pours. Not with a `[[tailgate]]`. |
+| `hopper` | `{ floor_half_width, rail_half_width, floor_y, knee_y, rail_y, front_z, chute_z, lip_z, lip_rise, front_lean_deg }`, all required | none | Its own hopper, a body `hopper` shape's figures less `thickness`, `front_lean_deg` -75 to 75 and `chute_z` between `front_z` and `lip_z` either way. Not with `box` or a body's hopper shape. |
+| `mouth` | `{ at, half, draw_lps, into }`, all required | none | The hole in its floor: `at` the opening's middle in the item's frame, `half` its half span `[x, z]`, 0.15 to 10 m each, since its loose material is made a grain's diameter, 0.1 m, in from the opening's edges, `draw_lps` 1 to 5000 l/s, `into` the `[[intake]]` it drains into. Not with `tip` or `gate`. |
 | `sells` | true or false | false | Whether its load sells: driven into a selling point at the end of a road off the map and stopped there, the driver is offered a sale of it, as with the game's articulated hauler, and a sale puts the machine down straight and empty where it stood, turned round where it faced out of the map. |
 
 ```toml
@@ -1324,6 +1440,147 @@ load_rise = 0.5
 metal = true
 tip = "tip"
 sells = true
+```
+
+### The belt `[[belt]]`
+
+A conveyor belt, the game's wheeled crusher's and screener's: a loop of segments round a tail pulley and a head pulley that runs at the share of its speed its step script runs it at, carries what is laid on it and pours it over its head, where its chute makes it loose grains under the head. An `[[intake]]` or a `[[jaw]]` lays on it. At most 2 a machine.
+
+Its loop is the rig file's (see `[model] rig`), in the game crusher's rig format: a `[loop.<name>]` table with `points`, the loop's mid-line as `[z, y, 0]` the way the belt runs, its top run toward the head, in the model's frame turned by the table's `axis_x`, `axis_y` and `axis_z` (default the model's own), and its `width`; then rows named after it, `[[<name>_segment]]` (`node`, a part, and `index`, its place round the loop from 0), at least 3, `[[<name>_support]]` (`z`, `y`, `r`, the roller's centre and its radius to the belt's mid-line, and `kind`, `"plain"`, `"idler"`, `"return"`, `"bend"` or `"drive"`), and `[[<name>_pulley]]` (`node`, a part the belt turns, and `radius_m`). The `"drive"` support is the head pulley, which drives the belt and which it pours over, and the hindmost `"plain"` support is the tail pulley; a loop has both. The belt poses its segments where they run and turns its pulleys, so no other row names those parts. A rig may hold 4 loops, each up to 256 points, 512 segments, 64 supports and 8 pulleys.
+
+The share its step script runs it at is its whole run, held until set again (`Belt:run`), 0 when the machine is built, set down and when the script starts; once the script has stopped the belt stands. Nothing else runs or stops it, the engine included: a belt that should stand while its engine does not run has its script run it at 0 then (`machine.running()`), and a machine with no engine may have a belt. Its spin-up, stopping with the engine and its order with the rest of the machine are the script's. A machine with a belt has a step script, since nothing else would start it. What rides it is not saved: a load starts it empty.
+
+| Key | Type and range | Default | Meaning |
+|---|---|---|---|
+| `name` | id | required | What scripts name it by, `machine.belt(name)`. |
+| `body` | a body's name | the first | The body whose frame the loop stands in and whose motion the poured grains take. |
+| `loop` | text, 1 to 32 bytes | required | The `[loop.<name>]` of the rig file. Two belts name two loops. |
+| `speed` | 0.1 to 10 m/s | required | Its speed at full run. The game's crusher's belt runs at 3.0. |
+| `area` | 0.001 to 2 m2 | required | The cross-section of the load it carries, so it carries `speed` times `area` m3 a second at most. The game's crusher's 0.14. |
+| `rider_lift` | 0 to 0.5 m | 0.05 | How far over the belt the load is drawn. |
+| `hood` | `{ front, foot }`, each -5 to 5 m, both required | required | The head chute: its front wall `front` m ahead of the head pulley's centre along the belt and its foot `foot` m over that centre, where the load leaving the head is made grains. The game's crusher's 0.55 and -0.50. |
+| `drop` | 0 to 5 m | 0.3 | Where what is laid on it lands, this far past the tail pulley. |
+
+```toml
+[[belt]]
+name = "main"
+body = "frame"
+loop = "main"
+speed = 3.0
+area = 0.14
+rider_lift = 0.05
+hood = { front = 0.55, foot = -0.50 }
+```
+
+### The intake `[[intake]]`
+
+A box on one of the machine's bodies that takes the loose material lying in it and lays it on one of its belts, as the game's crusher's jaw takes what falls into its chamber: a chute's foot, a crusher's chamber, a mouth a feeder is pushed into. Nothing is made or lost between: what it takes goes onto the belt named by `onto`, on the segment that belt lays on (its `drop` past the tail pulley), and the belt carries it over its head. The intake takes only loose material, never standing ground, and never material in a bucket's or a container's load. It takes at most its `rate`, and only while that segment has room: with the belt full or stopped it takes nothing and what lies in the box stays there, so a full belt chokes it as it chokes the game's jaw. With `crush` it lays a hard material it takes, a rock, as that material's fines, gravel unless the material names its own, as the game's jaw does, and that volume counts toward the site's crush tasks; anything else goes on as itself.
+
+An intake takes at the share of its `rate` its step script runs it at (`Intake:run`), kept until set again, 0 when the machine is built and when the script starts, and back to 0 when the script stops, so a machine with an intake has a step script. It takes only while that share is over 0 and its `onto` belt moves with room on the segment it lays on: with the belt standing or that segment full it takes nothing. Nothing else runs or stops it, the engine included: an intake that should stop with its engine has its script run it at 0 then (`machine.running()`). The game of the player working the machine does the taking; every other player's game takes nothing, its belt laying what the working player's laid, and the loose material it sees in the box is that player's, drawn as it is sent. Loose material another player's game holds in the box, which that game drops there, stays there: only the working player's own is taken. Nothing of it is saved, as a belt's load is not. Give the box's shapes round it `grains = true` so the material rests in it, and stand the box over the whole space the material lies in: a grain resting over the box is not taken until what is under it goes. With `take_depth` it takes only what lies in the box's lowest `take_depth` metres, as the game's jaw takes only low between its dies: the rest of the box is its chamber, counted toward a `mouth`'s hold, and what has gone to sleep there is woken while the intake takes, so the chamber empties from the top down. At most 4 a machine.
+
+| Key | Type and range | Default | Meaning |
+|---|---|---|---|
+| `name` | id | required | What scripts name it by, `machine.intake(name)`. A unit's name, unique among the unit rows. |
+| `body` | a body's name | required | The body the box rides. |
+| `at` | [x, y, z] | required | The box's centre, in the item's frame. |
+| `half` | [x, y, z], 0.01 to 20 m each | required | The box's half extents along the body's axes. |
+| `rate` | 1 to 5000 l/s | required | The most it takes a second. |
+| `onto` | a `[[belt]]`'s name | required | The belt it lays what it takes on. |
+| `crush` | true or false | false | Whether a hard material goes on as its fines, counted toward the crush tasks and rock crushed. |
+| `take_depth` | 0.01 m to under the box's height | the whole box | How deep a layer at the box's bottom it takes from. |
+
+```toml
+[[intake]]
+name = "chamber"
+body = "frame"
+at = [0.0, 1.35, -0.9]
+half = [0.55, 0.4, 0.57]
+rate = 240
+onto = "main"
+crush = true
+```
+
+### The shaker `[[shaker]]`
+
+A box on one of the machine's bodies that shakes the loose rocks lying in it, the game's wheeled crusher's hopper making its rocks jump about so they come down its boards to the jaw. It acts on rock bodies alone: the loose material in a container is the container's and an intake's. While it runs every rock whose middle lies in the box is kept awake, one resting on the ground let go first, and every `hop_s` each rock is kicked up the box's y axis at `hop_mps` times the share it runs at, toward the middle of the box at `hop_in` of that for a rock a metre or more off it, and a tenth of it more any way across, and spun about a random axis at up to `hop_spin` times the share, a pebble and a boulder alike; each rock on its own beat. Its `also` boxes are more of its region, a rock whose middle lies in any of them shaken as in the box, once, the rim still the box's: the game's crusher shakes the rocks fallen through its mouth into its jaw's chamber as those in its hopper. A rock whose underside stands more than `rim` over the box's floor is woken but not kicked, so a big rock heaped over the box is not thrown off it, and a rock already moving up or down faster than half the kick, one in another container such as a bucket held over the box, or one a tool other than the shaker's body presses, is not kicked either.
+
+A shaker shakes at the share its step script runs it at (`Shaker:run`), its kick boosted by the call's second figure, kept until set again, 0 when the machine is built, when the script starts and once it stops, so a machine with a shaker has a step script; nothing else runs or stops it, the engine included. `Shaker:rocks()` counts the rocks lying in the box. The game of the player working the machine shakes the rocks; a rock another player's game holds is left to that game while the shaker stands still, and taken over by this one while it runs. Nothing of it is saved or sent. A rock lying in the box is never set down as ground, even with the machine stopped, so it stays a loose rock the shaker can wake again. Up to 4 a machine.
+
+| Key | Type and range | Default | Meaning |
+|---|---|---|---|
+| `name` | id | required | What scripts name it by, `machine.shaker(name)`. A unit's name, unique among the unit rows. |
+| `body` | a body's name | required | The body the box rides. |
+| `at` | [x, y, z] | required | The box's middle, in the item's frame. |
+| `half` | [x, y, z], 0.05 to 20 m each | required | The box's half extents along the body's axes; it shakes the rocks whose middle lies in it. |
+| `rim` | 0 to 40 m | required | How high over the box's floor, `at` less `half`'s y, a rock's underside may stand to be kicked. |
+| `hop_mps` | 0 to 10 m/s | 0 | The kick at a share of 1; with none it only keeps its rocks awake. |
+| `hop_s` | 0.02 to 10 s | 0.35 | How often each rock is kicked. |
+| `hop_spin` | 0 to 20 rad/s | 0 | The most spin a kick adds at a share of 1. |
+| `hop_in` | 0 to 2 | 0 | The share of the kick toward the box's middle. |
+| `also` | 1 to 4 `{ at = [x, y, z], half = [x, y, z] }`, both required, each half 0.05 to 20 m | none | More boxes of its region on the same body, each its middle in the item's frame and its half extents along the body's axes, a rock whose middle lies in any counted and kicked once. |
+| `metal` | true or false | false | A rock falling onto any of the machine's bodies with its middle in the shaker's region is heard landing on a metal bed, as one landing in the game's crusher's hopper. |
+
+```toml
+[[shaker]]
+name = "shake"
+body = "frame"
+at = [0.0, 3.395, 0.0]
+half = [1.54, 1.195, 1.80]
+rim = 0.89
+also = [{ at = [0.0, 1.65, 0.0], half = [0.85, 0.55, 0.55] }]
+hop_mps = 0.9
+hop_spin = 0.8
+hop_in = 0.5
+metal = true
+```
+
+### The jaw `[[jaw]]`
+
+The game's wheeled crusher's rock jaw: it takes rock bodies, a boulder dropped in or a stone a bucket tipped, and nothing else, the loose material being an `[[intake]]`'s, and it shakes nothing, that being a `[[shaker]]`'s. Its mouth is an opening at `at`, `half` across and along. It acts on the rocks at its mouth: those whose middle stands over the opening within `reach` of its edge and no lower than `chamber` under the opening, and whose underside stands no higher than `lift` over it. While it runs it keeps those rocks awake, one resting on the ground let go first, and takes over one another player's game holds, since they must drop into it. The empty jaw takes whole the lowest of them whose least and middle extents are within `fit` and whose volume is `whole_m3` or less, as long as no rock too big stands lower: the rock leaves the world and the jaw chews it onto belt `onto`, on the segment that belt lays on, as its material's fines at `rate_lps`, `yield` m3 of fines a m3 of rock, as the segment has room; a full belt stops the chew. With `crush` the fines count toward the site's crush tasks and the player's rock crushed; without it they count toward neither. A rock too big to take, lowest at the mouth and resting with its middle over the opening and its underside within `break_lift`, is broken into real pieces after `break_s` of the jaw's work, thrown at `break_throw` of a blast's speed, 2 to 4 pieces by its volume over `whole_m3`, and the pieces are taken or broken again; while it waits the jaw reads blocked. A rock lying at the mouth is never set down as ground, even with the machine stopped.
+
+What `draw` states is drawn alone and changes nothing the jaw does: the rock being chewed is drawn wedged between the dies, `fixed_top` to `fixed_foot` and `swing_top` to `swing_foot`, its swing side following the model's part `swing` as the scripts turn it, as the game's swing jaw shoves the rock it rocks against, and breaking into up to `parts` pieces once a quarter chewed, one breaking again each `stroke_s` while it holds over `least_m3`. A real break makes 2 to 4 pieces by the rock's volume over `whole_m3`, whatever `draw.parts` says.
+
+The jaw works at the share its step script runs it at (`Jaw:run`), 0 when the script starts and once it stops, while its `onto` belt moves; nothing else runs or stops it, the engine included, so a jaw that should stop with its engine has its script run it at 0 then (`machine.running()`), and a machine with a jaw has a step script. The game of the player working the machine takes and breaks the rocks; every other player's game removes the same rock as it is taken and draws its own copy of it chewed as the working player's goes, and a recording plays the chew back. Nothing in the jaw is saved: a load starts it empty. One a machine. A rock going in is heard knocking on the steel.
+
+| Key | Type and range | Default | Meaning |
+|---|---|---|---|
+| `name` | id | required | What scripts name it by, `machine.jaw(name)`. A unit's name, unique among the unit rows. |
+| `body` | a body's name | required | The body the mouth rides. |
+| `onto` | a `[[belt]]`'s name | required | The belt it chews onto. |
+| `at` | [x, y, z] | required | The middle of the mouth's opening, in the item's frame; its height is the plate's, from which `lift`, `chamber` and `break_lift` are measured. |
+| `half` | [x, z], 0.05 to 10 m each | required | The opening's half span across and along. |
+| `reach` | 0 to 5 m | required | How far past the opening's edge a rock's middle still stands at the mouth. The game's 0.30. |
+| `lift` | 0 to 5 m | required | How far over the opening a rock's underside still stands at the mouth. The game's 0.60. |
+| `chamber` | 0 to 20 m | 0 | How far under the opening a rock's middle still stands at the mouth: the chamber it drops into. |
+| `fit` | [least, middle], 0.01 to 20 m each | required | The largest least and middle extents of a rock taken whole. The game's 1.7 and 2.1. |
+| `whole_m3` | 0.001 to 100 | required | The largest rock taken whole; a bigger one is broken. The game's 0.8. |
+| `break_s` | 0.01 to 60 s | required | The jaw's work on a rock too big before it breaks it. |
+| `break_lift` | 0 to 5 m | required | How low over the opening a rock too big rests before it is broken. |
+| `break_throw` | 0 to 1 | required | The share of a blast's speed the pieces are thrown at. |
+| `rate_lps` | 1 to 5000 l/s | required | The fines it lays on its belt a second. |
+| `yield` | 0.1 to 10 | required | The m3 of fines a m3 of rock gives. |
+| `crush` | true or false | false | Whether what it chews counts toward the crush tasks and rock crushed. |
+| `draw` | `{ fixed_top, fixed_foot, swing_top, swing_foot, stroke_s, parts, least_m3, swing }` | required | What is drawn alone: the two dies' faces from the chamber's top to its foot at rest, each [y, z] in the item's frame, required; a stroke of the swing die at full run, 0.01 to 10 s, 0.2; the pieces a drawn break makes, 2 to 6, 3; the least m3 a drawn piece holds to break again, 0 to 100, 0.04; and `swing`, a part of the model the swing side follows as the render script moves it from its rest, read on the first body, so a jaw with a `swing` has the first body as its `body`; none where left out, the jaw then on any body. |
+
+```toml
+[[jaw]]
+name = "rock"
+body = "frame"
+onto = "main"
+at = [0.0, 2.40, 0.0]
+half = [0.85, 0.55]
+reach = 0.30
+lift = 0.60
+chamber = 1.30
+fit = [1.7, 2.1]
+whole_m3 = 0.8
+break_s = 1.5
+break_lift = 0.20
+break_throw = 0.1
+rate_lps = 240
+yield = 2.0
+crush = true
+draw = { fixed_top = [2.34, -0.55], fixed_foot = [1.32, -0.18], swing_top = [2.34, 0.55], swing_foot = [1.32, -0.03], swing = "swing_jaw" }
 ```
 
 ### The tailgate `[[tailgate]]`
@@ -1379,9 +1636,9 @@ The points a tow chain or a winch line hooks on, 0 to 16. Scripts count them fro
 | `face` | [x, y, z], length 1 within 1% | its side's way | The way the point faces out of the machine, such as down and ahead for a lug under a nose. Left out, it faces the way `side` names. |
 | `drawn` | true or false | true | Whether the game draws a tow eye there. False where your model draws the eye or the hook goes on a hitch. |
 | `name` | text, 1 to 32 bytes | its side's eye | The point's word in the chain's captions, such as `"hook"` for a bucket's lifting hook, the word the game's buckets use. Left out, the captions name it by its side, "rear eye". |
+| `ring` | a part of the model | none | A ring that hangs on a pin there, such as the game truck's tow rings (needs `[model]`). The model must have a part named `<ring>_tip`, the ring's bow as it hangs at rest, which `at` should name; `<ring>_hinge` lies along the pin, which the ring turns about alone, and `<ring>_face` stops it where it would meet the bumper. It swings by the machine's motion, a chain hooked on it pulls its bow toward the chain's far end, and the chain is drawn from the bow. Drawing only: the chain's end stays at `at`. No two points name one ring, and no script turns it. |
 
 A point on the body of a `[bracket]` is a hook point only while nothing is pinned there: pinning an attachment sets down a chain hooked on it, as the wheel loader's keyholes through its bracket's columns are.
-| `ring` | a part of the model | none | A ring that hangs on a pin there, such as the game truck's tow rings (needs `[model]`). The model must have a part named `<ring>_tip`, the ring's bow as it hangs at rest, which `at` should name; `<ring>_hinge` lies along the pin, which the ring turns about alone, and `<ring>_face` stops it where it would meet the bumper. It swings by the machine's motion, a chain hooked on it pulls its bow toward the chain's far end, and the chain is drawn from the bow. Drawing only: the chain's end stays at `at`. No two points name one ring, and no script turns it. |
 
 ```toml
 [[recovery]]
@@ -1514,7 +1771,7 @@ takes = ["bucket", "large_bucket", "loader_planing_bucket", "loader_rock_bucket"
 
 #### Hooks `[hooks]`
 
-An item with `[hooks]` is an attachment, the other side of the bracket: it stands on the site as a machine of its own, and every bracket's lock switch, the game's loaders' and every item's, pins it on its shaft, draws it home and lets it go, as it does the game's attachments. Beside `[hooks]` an item has `name`, `[[body]]`, `[[joint]]`, `[[ram]]`, `[[control]]`, `[scripts]`, `[model]`, `[bucket]`, `[catch]` and `[[recovery]]` alone, the rest being its carrier's (see "What an attachment cannot be yet"). Its first body, the root, is the one the bracket's lock holds; any other body hangs from it on joints as any item's do, and comes with it wherever it goes: pinned, drawn home, let go, respawned and put on at the station, each where its joints stand it. It may have `[[control]]` rows and step and render `[scripts]` of its own: while the bracket pins it, its controls are rows of the carrier's seat, listed on the Controls page in a view under the attachment's name and rebindable there, read in that seat beside the carrier's own; its rams, which name no `pump`, are fed by the carrier's pump and worked by their `ask` or the step script while the carrier's engine runs; and its step script runs on the game that simulates the carrier, each tick right after the carrier's own rams, with `machine.running()` and `machine.rpm()` the carrier's engine's and its `machine.toast` shown to the carrier's driver. With the carrier's engine off every control reads 0 and every ram holds where it stands; let go, every control reads 0, every joint with a ram is locked where it stands, as the game's rock claw's jaws and rotor are, so what falls on it does not turn its joints however hard it pushes, and its step script runs on the game that simulates it; pinned again, the locks come off and its rams take up from where its joints stand. Its positions here are in the coupler's frame, the bracket's, +z forward and +y up with the curl at 0, and not the item's. A site may start a carrier with it pinned: the game's large loader's row or a bracket item's `[[attachment]]` row states `attachment` as the item's id, and the carrier starts with it on its bracket where the game's bucket would hang and, respawned with its tools, takes it on again. At the forward station it is an attachment: ordered alone, worn by a carrier ordered with it, put on a carrier standing there, and sent back, on every bracket whatever its `takes` names, which names only the game's attachments. Let go or set down on the site, it stands as the game's bucket stands, its body's origin on the ground and nothing lifting it clear. A save keeps it pinned on its carrier's bracket, or standing where it was let go, and in a session every other player sees it on the bracket of their copy of the carrier. "Making an attachment" below walks through the example's.
+An item with `[hooks]` is an attachment, the other side of the bracket: it stands on the site as a machine of its own, and every bracket's lock switch, the game's loaders' and every item's, pins it on its shaft, draws it home and lets it go, as it does the game's attachments. Beside `[hooks]` an item has `name`, `[[body]]`, `[[joint]]`, `[[ram]]`, `[[control]]`, `[[value]]`, `[scripts]`, `[model]`, `[bucket]`, `[catch]` and `[[recovery]]` alone, the rest being its carrier's (see "What an attachment cannot be yet"). Its first body, the root, is the one the bracket's lock holds; any other body hangs from it on joints as any item's do, and comes with it wherever it goes: pinned, drawn home, let go, respawned and put on at the station, each where its joints stand it. It may have `[[control]]` rows and step and render `[scripts]` of its own: while the bracket pins it, its controls are rows of the carrier's seat, listed on the Controls page in a view under the attachment's name and rebindable there, read in that seat beside the carrier's own; its rams, which name no `pump`, are fed by the carrier's pump and worked by their `ask` or the step script while the carrier's engine runs; and its step script runs on the game that simulates the carrier, each tick right after the carrier's own rams, with `machine.running()` and `machine.rpm()` the carrier's engine's and its `machine.toast` shown to the carrier's driver. With the carrier's engine off every control reads 0 and every ram holds where it stands; let go, every control reads 0, every joint with a ram is locked where it stands, as the game's rock claw's jaws and rotor are, so what falls on it does not turn its joints however hard it pushes, and its step script runs on the game that simulates it; pinned again, the locks come off and its rams take up from where its joints stand. Its positions here are in the coupler's frame, the bracket's, +z forward and +y up with the curl at 0, and not the item's. A site may start a carrier with it pinned: the game's large loader's row or a bracket item's `[[attachment]]` row states `attachment` as the item's id, and the carrier starts with it on its bracket where the game's bucket would hang and, respawned with its tools, takes it on again. At the forward station it is an attachment: ordered alone, worn by a carrier ordered with it, put on a carrier standing there, and sent back, on every bracket whatever its `takes` names, which names only the game's attachments. Let go or set down on the site, it stands as the game's bucket stands, its body's origin on the ground and nothing lifting it clear. A save keeps it pinned on its carrier's bracket, or standing where it was let go, and in a session every other player sees it on the bracket of their copy of the carrier. "Making an attachment" below walks through the example's.
 
 | Key | Type and range | Default | Meaning |
 |---|---|---|---|
@@ -1576,7 +1833,7 @@ wedge = "coupler_wedge"
 
 #### S pins `[s_pins]`
 
-An item with `[s_pins]` is a tool of the S70 standard, the other side of the quick coupler, as an item with `[hooks]` is the bracket's: it stands on the site as a machine of its own, and every S70 coupler, the game's excavator's and every item's `[coupler]`, draws it home by its two S pins, pins it and lets it go, as it does the game's excavator buckets. Beside it an item has what an item with `[hooks]` has, `name`, `[[body]]`, `[[joint]]`, `[[ram]]`, `[[control]]`, `[scripts]`, `[model]`, `[bucket]`, `[catch]` and `[[recovery]]`, and never `[hooks]` too. Its pins are its first body's, the root's: the game lays the two pins' boxes there at the standard's size, after the body's own shapes and meeting no loose dirt, and makes them its first two recovery points, "S pin", off while a coupler pins it. Any other body hangs from the root on joints and comes with it, pinned, drawn home, let go and respawned, each where its joints stand it; while pinned they keep apart from the carrier's arm and coupler, meeting its boom and house once clear of them, as the game's rock claw's rotor and jaws do, and let go they meet the arm again once clear. Its controls, step script and rams are worked by the carrier that pins it as an attachment with hooks is by its bracket's carrier (see "Hooks"), in the game's excavator's seat or a coupler item's. With a `[bucket]` it is a bucket: its load rides and weighs as the game's excavator buckets' does, the arm's rams carry it at its lip, `lip_z`, the grade hold holds that lip and the dig face holds it at a face as the game's. Without one it carries no load, has no edge to hold and meets no dig face, the arm's rams carry it at its root. Let go or set down it stands as the game's tools stand, turned its `stand_deg` about its frame's x and then on the lowest corner of all its bodies' shapes 1 cm over the ground, and while it hangs in no coupler the bodies that `bears` bear on the 0.25 m cell rather than on their own edge, as the game's breaker and rock claw do, so a let-go tool is not pressed into the ground by its own weight on its points. A site may start the game's excavator or a coupler item with it pinned, the row's `attachment` its id; at the forward station it is an attachment that fits every coupler and no bracket. The example's second item, `bucket.toml`, is the game's digging bucket written so: its shell's 21 boxes are the game's, its five teeth and its lip plate's end chisels with their own `sharpness`, `bevel` and `cut_margin`, its two rim plates beside the coupler `ground = false`. It is built and pinned as the game's bucket, but it meets the soil and the loose dirt by an item's rule, its parts moving about its centre of mass, under which it fills about a third more than the game's own bucket does.
+An item with `[s_pins]` is a tool of the S70 standard, the other side of the quick coupler, as an item with `[hooks]` is the bracket's: it stands on the site as a machine of its own, and every S70 coupler, the game's excavator's and every item's `[coupler]`, draws it home by its two S pins, pins it and lets it go, as it does the game's excavator buckets. Beside it an item has what an item with `[hooks]` has, `name`, `[[body]]`, `[[joint]]`, `[[ram]]`, `[[control]]`, `[[value]]`, `[scripts]`, `[model]`, `[bucket]`, `[catch]` and `[[recovery]]`, and never `[hooks]` too. Its pins are its first body's, the root's: the game lays the two pins' boxes there at the standard's size, after the body's own shapes and meeting no loose dirt, and makes them its first two recovery points, "S pin", off while a coupler pins it. Any other body hangs from the root on joints and comes with it, pinned, drawn home, let go and respawned, each where its joints stand it; while pinned they keep apart from the carrier's arm and coupler, meeting its boom and house once clear of them, as the game's rock claw's rotor and jaws do, and let go they meet the arm again once clear. Its controls, step script and rams are worked by the carrier that pins it as an attachment with hooks is by its bracket's carrier (see "Hooks"), in the game's excavator's seat or a coupler item's. With a `[bucket]` it is a bucket: its load rides and weighs as the game's excavator buckets' does, the arm's rams carry it at its lip, `lip_z`, the grade hold holds that lip and the dig face holds it at a face as the game's. Without one it carries no load, has no edge to hold and meets no dig face, the arm's rams carry it at its root. Let go or set down it stands as the game's tools stand, turned its `stand_deg` about its frame's x and then on the lowest corner of all its bodies' shapes 1 cm over the ground, and while it hangs in no coupler the bodies that `bears` bear on the 0.25 m cell rather than on their own edge, as the game's breaker and rock claw do, so a let-go tool is not pressed into the ground by its own weight on its points. A site may start the game's excavator or a coupler item with it pinned, the row's `attachment` its id; at the forward station it is an attachment that fits every coupler and no bracket. The example's second item, `bucket.toml`, is the game's digging bucket written so: its shell's 21 boxes are the game's, its five teeth and its lip plate's end chisels with their own `sharpness`, `bevel` and `cut_margin`, its two rim plates beside the coupler `ground = false`. It is built and pinned as the game's bucket, but it meets the soil and the loose dirt by an item's rule, its parts moving about its centre of mass, under which it fills about a third more than the game's own bucket does.
 
 The example's third item, `rock_claw.toml`, is the worked example of a tool with parts on joints, the game's rock claw written row by row:
 
@@ -1993,7 +2250,7 @@ step = 0.05
 
 ### Voices
 
-A machine is heard through the game's own mixer voices, the same ones its own machines play: a synthesized engine with your recorded loops over it, a pump's whine and relief valve, the tracks' hits and beds, klonks, a pinned bucket's clonks, wiggles and slams, a tipping bed's klonks, loops and steel floor, an arm's hydraulic loops, a truck's jolts, its driveline, air brake and parking brake, and a horn. Each voice is a row, one of each kind a machine, all of them needing a seat. A machine with no voice rows is heard only rolling and scraping. The render script tells the engine voice how hard the machine works and the klonk when to sound (see "Scripts"); the bed and jolt voices hear the machine itself, as the game's articulated hauler is heard. The WAVs each row names are plain `.wav` names beside the item, 5 to 64 bytes; "Sounds" gives their format and caps.
+A machine is heard through the game's own mixer voices, the same ones its own machines play: a synthesized engine with your recorded loops over it, a pump's whine and relief valve, the tracks' hits and beds, klonks, a pinned bucket's clonks, wiggles and slams, a tipping bed's klonks, loops and steel floor, an arm's hydraulic loops, a truck's jolts, its driveline, air brake and parking brake, a horn, and recorded loops of your own. Each voice is a row, one of each kind a machine but up to four loop voices, on a machine with a seat or without one, the horn alone needing the seat its player sounds it from. A machine with no voice rows is heard only rolling and scraping. The render script tells the engine voice how hard the machine works, the klonk when to sound and each loop voice how loud to play (see "Scripts"); the bed and jolt voices hear the machine itself, as the game's articulated hauler is heard. The WAVs each row names are plain `.wav` names beside the item, 5 to 64 bytes; "Sounds" gives their format and caps.
 
 A figure a voice row leaves out keeps the mixer's own default.
 
@@ -2103,13 +2360,13 @@ When another machine bangs into your machine hard enough, the game plays its cra
 
 #### `[[horn]]`
 
-The horn, sounding while its hold control is held, a tap sounding at least a short blast. It sounds whether or not the engine runs, as the game's horns do, while every other control waits for the engine. With no `control` the game's own Horn binding sounds it from the seat, on the player's Horn key.
+The horn, sounding while its hold control is held, a tap sounding at least a short blast. It sounds whether or not the engine runs, as the game's horns do, while every other control waits for the engine. With no `control` the game's own Horn binding sounds it from the seat, on the player's Horn key. It needs the item's `[[seat]]`: a horn sounds only the machine its player sits in.
 
 | Key | Type and range | Default | Meaning |
 |---|---|---|---|
 | `control` | a hold control's name | the game's Horn | |
 | `file` | a WAV name | required | The horn's take. |
-| `release_s` | 0.05 to 30 s, before the take's end | required | Where the take's own release begins: a hold past it loops the take's body, and the let-go plays the release. |
+| `release_s` | 0.05 to 60 s, before the take's end | required | Where the take's own release begins: a hold past it loops the take's body, and the let-go plays the release. |
 | `pitch` | 0.5 to 2 | 1 | The take played at this share of its own speed and pitch. |
 
 #### `[[bed_voice]]`
@@ -2161,6 +2418,16 @@ An arm's hydraulics: one loop while a ram's joint goes up and another while it c
 | `hydraulic_raise`, `hydraulic_lower` | WAV names, at least one | none | The loops while the joint rises and while it comes down. |
 | `hydraulic_gain` | 0 to 20 | 0.04 | Their level at a full lever's rate. |
 
+#### `[[loop_voice]]`
+
+A recording played round as recorded, from its start, at its `gain` times the share the render script plays it at (`Voice:play`), eased over 0.3 s, silent until it is played: the game's crusher's rock crushing and its rock in the jaw are two. Up to four on a machine. It plays on every game alike, since the render script runs on each.
+
+| Key | Type and range | Default | Meaning |
+|---|---|---|---|
+| `name` | id, no other voice row's | required | What `machine.voice` finds it by. |
+| `file` | a WAV name | required | The loop. |
+| `gain` | 0 to 20 | 1 | Its level at a share of 1. |
+
 #### `[[drive_voice]]`
 
 What the drive line is heard by, the game's keys: the driveline's synthesized whine and hiss, the air brake's hiss as the machine comes to rest with the pedal up, the parking brake's latch, recordings of driving on each ground and the rolling's level.
@@ -2208,22 +2475,25 @@ pitch = 0.954
 
 Most refusals are a row without the one it works with. In short:
 
-- Every body but the first hangs from one joint, and a joint's parent is hung before it.
-- A seat needs an engine and the tracks, a wheel drive or a road drive. An engine, a hitch, a winch, passenger seats, controls and voice rows need the seat, but an attachment has controls of its own; an engine has its `power` except on a road drive, where it has none.
+- Every body but the first hangs from one joint, and a joint's parent is hung before it. A posed part is a body of no mass: only a posed joint hangs from one, no plane or articulation joins one, no body meets one, and an axle, a roll spring, a container, a hitch, the deck, the bracket, the coupler and a catch need a body of their own; a body that cuts, one that bears where the ground meets it, the coupler's and, beside a tailgate, the container's carry no posed part, and a grade hold's servo and a container's `gate` are no posed joint.
+- A seat needs an engine and the tracks, a wheel drive or a road drive. A hitch, a winch, passenger seats, a horn and a coupler need the seat, and a coupler is beside no bracket or hitch. An engine has the seat or a `run`, not both, and has its `power` on a hydrostatic or wheel drive and none otherwise; its `revs` is an engine's with no drive and no governor. A control needs the seat, a panel that names it, or `[hooks]` or `[s_pins]`; a select needs the seat. A panel names controls that are no select, each on that panel alone, and at most one axis or hold among them; only a control a panel names has `needs` or `prompts`.
 - A pump names the engine; a ram's `ask` and `revs` need a `pump`, and its `revs` a wheel drive.
 - The track pair needs the hydrostatic drive, which names the pair and needs the engine.
-- Axles need `[wheels]` and stand on two lines, a bogie one line, or beside a `[drawbar]` on one under the frame's origin, within 1 mm, tyre-mounted on the frame; a bogie names two neighbouring axles of one body. One axle a machine oscillates, a tyre-mounted one that is no bogie's. A machine has tracks or axles, not both.
+- Axles need `[wheels]` and stand on two lines, a bogie one line, or beside a `[tow_eye]` on one under the frame's origin, within 1 mm, tyre-mounted on the frame; `[wheels] brake_torque` needs the `[tow_eye]`; a bogie names two neighbouring axles of one body. One axle a machine oscillates, a tyre-mounted one that is no bogie's. A machine has tracks or axles, not both.
 - A wheel drive names the engine, which has no governor, and axles whose wheels come one after another. A road drive names the engine, which has no governor, and two or more axles that are the machine's first wheels in their order, the steered first. A machine has one drive.
 - A governor's `range` is a select's `position`, and its `range_rpm` has one figure a select position.
 - A gimbal's ram axis needs a ram; a set axis, or a grade hold, needs a step script. An articulation's motored axis needs a steer; a steer's `ask` needs its `engine`. A roll spring is on a free axis and names an axle of the first line.
 - A `part` anywhere, lamps, wipers, exhaust, what hangs in the cab, a recovery point's ring, the driver and the screen need `[model]`. The driver's `on` is the seat's `part`, which needs the seat's `spring`, of `travel = 0` on a bench that has none. The driver's `rim` needs a road drive; a hand's `shift` is the right hand's, on a `rim`.
 - A screen needs the grade hold; a light bar needs the screen.
+- A belt needs `[model]` with a `rig` holding its loop and a step script. Two belts name two loops.
+- An intake needs a step script and names the belt it lays onto. A container's `mouth` names an intake in its `into`, and its container has no `tip` and no `gate`.
+- A shaker needs a step script; up to 4 a machine. A jaw needs a step script and names the belt it chews onto; one a machine. A shape that `carries` needs a step script. A value needs a step script.
 - A tailgate names the container, which has a hopper and no `gate` and tips on a hinge about -x whose `at` is its body's `origin`, a bearing or cutting body whose mass and centre of mass are its shapes'; its chain is made fast on the hinge's other body. A container's `gate` needs its `tip` and is a plain hinge hanging from the container's body, with no ram.
-- A drawbar's `outlets` names a ram with no pump; its `leg_part` needs `[model]`.
+- A ram's `pump = "outlets"` needs a `[tow_eye]`, one such ram an item, on a hinge or slider with stops and with no `ask`; a ram's `pump = "hand"` moves whatever runs, at its `ask` if it has one. Neither has `brake`, `rise_s`, `grip_hold_deg`, `own_flow`, `revs` or a float key, and no `[[pump]]` is named `hand` or `outlets`. Beside `[tow_eye]` an item has no `[[seat]]` and no `[[track_pair]]`: a towed machine is worked from its carrier's seat while it is coupled. A `[tow_eye]` needs an axle, and its `jack` names a slider hanging from the root, straight down from 0, with nothing hanging from its leg.
 - A winch's `lever` is a control's value. A deck names its body.
 - A bracket needs the seat; it names its body, the ram that curls it on the joint the body hangs from and the hinge that lowers the arm carrying it. A ram's `hung_reach` needs the bracket. A ram has one float position, `float_relief` or `float_carry`, and `float_damping` needs the carry.
-- A pump voice names the pump, an engine voice the engine, a horn a hold control or none, a bed voice the container, which tips on a ram's hinge, a jolt voice its bodies and a ram voice its ram; a jolt voice and a klonk are never both on a machine, nor a ram voice and a bed voice. A pinned klonk needs a bracket. The seat's `float` and the hold's `releases` name a toggle control.
-- Beside `[hooks]` an item has `name`, `[[body]]`, `[[joint]]`, `[[ram]]`, `[[control]]`, `[scripts]`, `[model]`, `[bucket]`, `[catch]` and `[[recovery]]` alone (see "What an attachment cannot be yet"), and its rams name no `pump`; it has no select and no cab script. Beside `[s_pins]` an item has the same alone, and never `[hooks]` too. `[bucket]` needs `[hooks]` or `[s_pins]`; its body cuts; a box's `mouth`, `sharpness`, `bevel` and `cut_margin` are on a cutting body.
+- A pump voice names the pump, an engine voice the engine, a horn a hold control or none, a bed voice the container, which tips on a ram's hinge, a jolt voice its bodies and a ram voice its ram; no two voices share a name; a jolt voice and a klonk are never both on a machine, nor a ram voice and a bed voice. A pinned klonk needs a bracket. The seat's `float` and the hold's `releases` name a toggle control.
+- Beside `[hooks]` an item has `name`, `[[body]]`, `[[joint]]`, `[[ram]]`, `[[control]]`, `[[value]]`, `[scripts]`, `[model]`, `[bucket]`, `[catch]` and `[[recovery]]` alone (see "What an attachment cannot be yet"), and its rams name no `pump`; it has no select and no cab script. Beside `[s_pins]` an item has the same alone, and never `[hooks]` too. `[bucket]` needs `[hooks]` or `[s_pins]`; its body cuts; a box's `mouth`, `sharpness`, `bevel` and `cut_margin` are on a cutting body.
 
 ### Making an attachment
 
@@ -2242,10 +2512,10 @@ Getting it into play. At the forward station it is listed among the attachments,
 
 What an attachment cannot be yet:
 
-- Beside `[hooks]` or `[s_pins]` it has `name`, `[[body]]`, `[[joint]]`, `[[ram]]`, `[[control]]`, `[scripts]`, `[model]`, `[bucket]`, `[catch]` and `[[recovery]]` alone, and any other table or row there, a seat, an engine, a pump, `[tune]`, a `[[plane]]`, a `[[lamp]]` or a `[warning_light]` among them, refuses it, naming the row; so do a select control and a cab script, which are a seat's.
+- Beside `[hooks]` or `[s_pins]` it has `name`, `[[body]]`, `[[joint]]`, `[[ram]]`, `[[control]]`, `[[value]]`, `[scripts]`, `[model]`, `[bucket]`, `[catch]` and `[[recovery]]` alone, and any other table or row there, a seat, an engine, a pump, `[tune]`, a `[[plane]]`, a `[[lamp]]` or a `[warning_light]` among them, refuses it, naming the row; so do a select control and a cab script, which are a seat's.
 - It has no seat, engine or pump of its own: its parts on joints are worked by its own controls through the carrier's seat and pump while it is pinned, and hold where they stand otherwise. The carrier's levers work its curl and lift, and the carrier's Attachment lever works only the game's plow, flipper and forks: a control of the attachment's own on the Attachment lever's keys works both, as any item control on a game row's key does; one `like = "machines.slew"` follows the player's binding of the Attachment lever. The example with parts on joints is `examples/crawler_excavator`'s rock claw (see "S pins").
 - A bracket's `takes` and `start` name only the game's attachments: a mod's attachment fits every bracket and cannot be kept off one, and a carrier's card never ticks it for a new carrier by itself, though the player may.
-- It has no voice rows, which need a seat: what it sounds is the carrier's pinned klonk while pinned and the game's attachment klonk loose.
+- It has no voice rows: what it sounds is the carrier's pinned klonk while pinned and the game's attachment klonk loose.
 
 ## Signals and their order
 
@@ -2261,6 +2531,8 @@ Every output is a slot the machine writes once a tick and every input reads. A s
 8. After the physics, on every game that has the machine, the render script, `render(dt)`; then, only on the game whose eye is in this machine's cab, the cab script, `cab(dt, fresh)`; then drawing and sound.
 
 So in the example the drive reads `travel.left` written in step 1 of the same tick, the governor reads `drive.push` written in step 4 of the same tick, and a step script reading `pump.ask` reads last tick's.
+
+A `[[value]]`'s `value` is written when the step script returns, in step 2: the rows of steps 3 to 7 read what it set this tick, and a filter, in step 1, reads last tick's. An engine's `run` is read before step 1, as the seat's taking is, so it starts or stops on last tick's value of whatever signal it names.
 
 ## Scripts
 
@@ -2287,9 +2559,20 @@ An attachment's step script runs, while its carrier's bracket pins it, on the ga
 
 `dt` is the tick's length in seconds. `fresh` is true on the cab script's first tick after the eye was elsewhere, when whatever it tracked from tick to tick is stale; the example shows its levers where they stand at once rather than easing them from where the eye left them.
 
-Each may have an optional `start()`, run once after its file's top level has run, before its first tick. A script whose file has no global function of its own entry point is stopped at load, and so is one that defines another entry point's function: a step script with a `render` or `cab`, a render script with a `step` or `cab`, a cab script with a `step` or `render`.
+Each may have an optional `start(how)`, run once after its file's top level has run, before its first tick, `how` saying why the script's state begins on this game:
 
-The game compiles every script when the mod loads, so a script that does not compile refuses the mod, with its line. A script's variables are neither saved nor sent: loading a save or a player joining runs each file and its `start()` again from the beginning, and another player's game taking the machine over runs the step script afresh there. The cab script's state is made when the eye first enters this machine's cab and dropped when it enters another mod machine's cab with a cab script.
+| `how` | When |
+|---|---|
+| `"site"` | The machine was built from a row of the site and the run starts fresh: a new game on the site, or a scenario. |
+| `"new"` | It was built in play: ordered and delivered, or built again by the game's own cycles. |
+| `"stood"` | The game stood it again after it had begun: a respawn, a recovery or a call. Every joint is back at its `start`, its `[tow_eye] jack` wound to the ground, every `[[panel]]` toggle off and every `[[value]]` 0. A carrier's respawn placing what is on its pin keeps them. |
+| `"load"` | A save was loaded: the machine stands as saved, its toggles and values as they were. |
+| `"taken"` | This game took the machine over from another player's, as it stood there. |
+| `"view"` | A render script on a game that only shows the machine, and every cab script, which begins when the eye enters the cab rather than with the machine. |
+
+The step script hears all but `"view"`. Begun on a site's start or a save's load, its `start(how)` runs before anything reads the machine, a prompt included, so what it latches and sets (`machine.latch`, `Value:set`) stands from the first moment a player sees it; built, taken over or stood again in play, at its next tick. The render script `"view"` or the reason the machine began with on the game that runs it, kept through a respawn, since the render script's state is not made again. A `start()` with no parameter still runs. A script whose file has no global function of its own entry point is stopped at load, and so is one that defines another entry point's function: a step script with a `render` or `cab`, a render script with a `step` or `cab`, a cab script with a `step` or `render`.
+
+The game compiles every script when the mod loads, so a script that does not compile refuses the mod, with its line. A script's variables are neither saved nor sent: loading a save or a player joining runs each file and its `start(how)` again from the beginning, another player's game taking the machine over runs the step script afresh there, and a respawn runs it afresh where it is simulated, unless it has stopped, which it stays. The cab script's state is made when the eye first enters this machine's cab and dropped when it enters another mod machine's cab with a cab script.
 
 **Why separate scripts.** On a game that only watches the machine, `step` never runs, and only one game at a time is in a given cab. Were the functions in one file, a variable `step` sets would be nil or stale wherever only `render` runs, and a sound that read it would play something the driver never heard, on the watching games alone. Kept apart, the render script plays only from the machine's readings below, which every game has, so every game hears the same machine, and a mistake shows on your own game first.
 
@@ -2319,15 +2602,17 @@ A script reaches a unit through a handle, made once by name, usually at the file
 
 | Call | Where | Returns |
 |---|---|---|
-| `machine.lever(name)` | step | A control's value by its name: an axis -1 to 1, a hold 0 to 1, a toggle 1 or 0, a select its range's share. 0 while nobody works the seat or the engine does not run. An error on a press. |
-| `machine.pressed(name)` | step | True on the one tick after the press control `name` went down, however long it is held. An error on a control that is no press. |
-| `machine.release(name)` | step | Lets a toggle control's latch go, as the game's dozer drops its Float on a raise of the blade. This tick still reads it latched; from the next it reads 0. An error on a control that is no toggle. |
+| `machine.lever(name)` | step | A control's value by its name: an axis -1 to 1, a hold 0 to 1, a toggle 1 or 0, a select its range's share. A seat's control reads 0 while nobody works the seat or the engine does not run; a control on a `[[panel]]` is read whatever runs. An error on a press. |
+| `machine.pressed(name)` | step | True on the one tick after the press control `name` went down, however long it is held. A seat's press reads false while the engine does not run; one on a `[[panel]]` is read whatever runs. An error on a control that is no press. |
+| `machine.worked(name)` | anywhere | True in the script's one call after the `[[panel]]` control `name` was worked on this game: where the machine runs, when a player's Use or lever there took, its own or asked by another player; on the asking player's game, at once when it asked. The step and the render script each see a work once, though they run at different points of the tick, and several works between two calls read as one. An error on a control no panel works. |
+| `machine.release(name)` | step | Lets a toggle control's latch go, as the game's dozer drops its Float on a raise of the blade. This tick still reads it latched; from the next it reads 0, and a `[[panel]]`'s toggle, which the machine holds, is off from the end of this step. An error on a control that is no toggle. |
+| `machine.latch(name)` | step, and the step script's `start(how)` | Latches a `[[panel]]` toggle on, as a player's Use there would, whatever its `needs` says, which gates players alone, and without counting toward `machine.worked`: the wheeled crusher's Legs latched at a site's start. This tick still reads it off; from the next it reads 1. An error on a control that is no toggle, and on a seat's toggle, which the game holds off its driver's key: a script may let one go but not set it. |
 | `machine.toast(text)` | step | Shows the driver one line, an attachment's its carrier's driver: at most 64 bytes, cut past that, and one a second, a sooner one dropped. Empty text or a control character is an error. Also written to the log. |
 | `machine.running()` | anywhere | Whether the engine runs. |
 | `machine.engine()` | anywhere | `"off"`, `"cranking"` or `"running"`. |
 | `machine.rpm()` | anywhere | The engine's revs, 0 with none. |
 | `machine.stalled()` | step | Whether water has flooded and stalled the engine with someone in the seat. |
-| `machine.occupied()` | step | Whether someone sits in its seat. |
+| `machine.occupied()` | step | Whether someone sits in its seat; always false on a machine with no seat, whatever its engine's switch says, but an attachment, which reads its carrier's seat. |
 | `machine.load()` | anywhere | 0 to 1: how hard the engine works, the larger of `pump_load` and `drive_load`. |
 | `machine.pump_load()` | anywhere | 0 to 1: what the rams draw on the pump. Levers at rest draw nothing, however hard the machine drives. |
 | `machine.drive_load()` | anywhere | 0 to 1: what the drive asks of the engine. |
@@ -2341,6 +2626,7 @@ A script reaches a unit through a handle, made once by name, usually at the file
 | `machine.start_range()` | anywhere | The share of `top_speed` the select's `start` position gives, 1 on an item with no select: the range another player's game, which knows only the machine's motion, reads its belts against, as the excavator example's copy branch does. |
 | `machine.cut_force()` | anywhere | Newtons the ground pushes back on its cutting bodies and on what its `[bracket]` or its `[coupler]` pins with, as the World booked them last tick. |
 | `machine.towing()` | anywhere | Whether its hitch has a trailer coupled. |
+| `machine.coupled()` | anywhere | Whether a pin holds its own `[tow_eye]`: it is coupled to a carrier. |
 | `machine.chains()` | step | Each tow chain or winch line end hooked on it, as a list of tables: `point`, its `[[recovery]]` number from 1, `pull`, newtons at that end, and `toward`, the unit vector the chain leaves it along. Only chains this game solves. |
 | `machine.chain_pull([n])` | step | Newtons the chains hooked on recovery point `n`, from 1, pull it with, or with no `n` the most on any of them; 0 with none hooked. An error on a number that names no point. |
 | `machine.contacts()` | step | Every contact point the physics solved on any of its bodies last tick, as a list of tables, strongest first, and how many there were: at most 256 are listed, so a second value larger than the list's length says some were left out. The fields are below. |
@@ -2359,7 +2645,7 @@ A joint is named by its row's name, or a gimbal's ram axis by `<joint>.<axis>`. 
 | `machine.joint(name)` | anywhere | Its position, or an articulation axis's turn; -180 to 180 degrees on a hinge that `turns`. An error on a name that is neither a joint nor an articulation's axis. |
 | `machine.joint_speed(name)` | anywhere | Its speed over the last tick, the file's units a second; on a hinge that `turns`, the shorter way round. |
 | `machine.joint_range(name)` | anywhere | Its two stops, as two numbers; -180 and 180 on a hinge that `turns`. |
-| `machine.joint_load(name)` | anywhere | 0 to 1: the share of its ram's relief the ram pushed with over the last tick, of its `brake` while the brake holds; 1 when asked on against its stop; 0 for a joint with no ram. |
+| `machine.joint_load(name)` | anywhere | 0 to 1: the share of its ram's relief the ram pushed with over the last tick, of its `brake` while the brake holds; 1 when asked on against its stop; 0 for a joint with no ram and for a posed joint, which pushes nothing. |
 | `machine.joint_ask(name)` | anywhere | -1 to 1: what its ram's valve asks this tick, a share of its rate; 0 for a joint with no ram. |
 | `machine.axis(name)` | anywhere | A gimbal's set axis by `<joint>.<axis>`, an `Axis` handle. An error on an axis with a ram. |
 | `Axis:set(value, rate)` | step | This tick's target of the set axis, degrees and degrees a second. A tick whose step does not set it keeps its value at rate 0. While a plow is pinned on a `[bracket]` hanging from its gimbal, the axis stands at its `reads` hinge's measured angle at this rate instead. |
@@ -2375,6 +2661,31 @@ A joint is named by its row's name, or a gimbal's ram axis by `<joint>.<axis>`. 
 | `Ram:stroke()` | anywhere | The stroke the ram was last driven to; on a copy, the angle its owner streamed, which can stand a hair past a stop: clamp it to `Ram:range()` for the stroke the owner's ram holds, or read `machine.joint` for the copy's own joint. |
 | `Ram:rate()` | anywhere | Its full rate, `rate_deg` or `rate`. |
 | `Ram:range()` | anywhere | Its joint's two stops. |
+
+**Values**
+
+| Call | Where | Returns |
+|---|---|---|
+| `machine.value(name)` | anywhere | The `[[value]]` row's handle, `Value`. |
+| `Value:set(x)` | step, start | Sets the value to `x`, a number clamped to -1000 to 1000, from this step on, kept until set again; a number that is not finite is refused. 0 when the machine is built or stood again and once the step script stops; a load and a take-over keep it. Set in the step script's `start(how)`, it stands before anything reads the machine, a prompt included. |
+| `Value:get()` | anywhere | The value as it stands: on the game simulating the machine, what the step script last set, read in the step after the set; on another player's game, its owner's. |
+
+**Belts**
+
+| Call | Where | Returns |
+|---|---|---|
+| `machine.belt(name)` | anywhere | The `[[belt]]` row's handle, `Belt`. |
+| `Belt:run(share)` | step | Runs the belt at `share`, 0 to 1, of its `speed` from this step on, held until set again, whether or not the engine runs. 0 when the script starts and once it stops. |
+| `machine.intake(name)` | anywhere | The `[[intake]]` row's handle, `Intake`. |
+| `Intake:run(share)` | step | The share, 0 to 1, of its `rate` it may take, kept until set again, whether or not the engine runs: 0 switches it off. 0 when the script starts and once it stops; it takes only while its belt moves with room. |
+| `machine.shaker(name)` | anywhere | A `[[shaker]]` row's handle, `Shaker`. |
+| `Shaker:run(share, boost)` | step | The share, 0 to 1, it shakes at, and `boost`, 0 to 4 and 1 where left out, on its kick alone: its kick is `hop_mps` times the share times the boost and its spin `hop_spin` times the share, kept until set again, whether or not the engine runs. 0 when the machine is built, when the script starts and once it stops, the boost 1. The game's crusher boosts its kick twice over once its jaw has starved. |
+| `Shaker:rocks()` | anywhere | The rocks lying in its box at its last tick, one another player's game holds left out while it stands still; 0 on another player's game. |
+| `machine.jaw(name)` | anywhere | The `[[jaw]]` row's handle, `Jaw`. |
+| `Jaw:run(share)` | step | The share, 0 to 1, the jaw works at: how fast it works a rock it breaks and chews one onto its belt, kept until set again, whether or not the engine runs. 0 when the script starts and once it stops; it works only while its belt moves. |
+| `Jaw:chewing()` | anywhere | Whether it holds a rock it chews. On another player's game, its owner's. |
+| `Jaw:took()` | step | Whether it took a rock whole at its last tick. |
+| `Jaw:broke()` | step | Whether it broke a rock at its last tick. |
 
 **The grade hold**
 
@@ -2394,15 +2705,17 @@ A joint is named by its row's name, or a gimbal's ram axis by `<joint>.<axis>`. 
 | `machine.body(name)` | anywhere | A body's handle, `Body`. |
 | `Body:position()` | anywhere | Its origin, metres from the site's origin. |
 | `Body:up()`, `Body:forward()`, `Body:right()` | anywhere | Its axes as unit vectors; `right` is the machine's right, -x in the item file. |
-| `Body:velocity()`, `Body:spin()` | anywhere | m/s and rad/s. |
-| `Body:height()` | anywhere | Metres of its origin over the ground beneath it. |
-| `Body:mass()` | anywhere | Its mass from the file, kg. |
-| `Body:com()` | anywhere | Its centre of mass, metres from the site's origin. |
+| `Body:velocity()`, `Body:spin()` | anywhere | m/s and rad/s; a posed part's, its carrier's motion at its origin and its joints' on it besides. |
+| `Body:height([at])` | anywhere | Metres of its origin over the ground beneath it, or of the point `at` in its own frame (+x its left, +y up, +z forward) over the ground beneath that point, as `Body:water` reads one; a point more than 100 m from the origin on any axis reads the origin's. A towed item reads where its tyres touch so, each tyre's point at its frame's ground line. |
+| `Body:mass()` | anywhere | Its mass from the file, kg; 0 for a posed part. |
+| `Body:carry(share)` | step | The share, 0 to 1, of its shapes' `carries` velocity what lies on them is carried at, kept until set again; 0 when the script starts and once it stops. |
+| `Body:com()` | anywhere | Its centre of mass, metres from the site's origin; a posed part's, its origin. |
 | `Body:water([at])` | anywhere | Metres of water standing over the ground at its origin, or at the point `at` in its own frame (+x its left, +y up, +z forward), 0 dry, and whether that point is under the water's surface, as two values. A point more than 100 m from the origin on any axis reads 0 and false. Each game's own water. |
 | `Body:ground()` | anywhere | The name of the material on top of the ground under its origin, such as `"snow"` or `"gravel"`, nil off the map. Each game's own ground. |
 | `Body:touching()` | step | The material its cutting edge presses this tick: the ground's top material where it presses hardest, `"rock"` for a stone, nil touching nothing. Nil always for a body that does not cut. |
 | `Body:contacts()` | step | `machine.contacts()` for this body alone, and how many there were. |
 | `Body:asleep()` | step | Whether the physics has put it to sleep: an asleep body's contacts are not solved, so it lists none until something wakes it. |
+| `Body:bears(at, across, along)` | step | Whether the underside of a box on the body bears on something: its middle `at` in the body's own frame and its half extents `across` its x and `along` its z, 0 to 100 m. True where any of nine points across it, its corners, its edges' middles and its middle, stands within 1 cm of the ground beneath it, or where a slab 1 cm deep under it meets a solid other than the machine's own bodies: a rock, a log, a prop or another machine. The game's wheeled crusher asks it of each leg's pad and of its jack's foot, and the crusher example asks it the same. `at` more than 100 m from the origin on any axis is an error. |
 
 **The model and the cab**
 
@@ -2411,6 +2724,8 @@ A joint is named by its row's name, or a gimbal's ram axis by `<joint>.<axis>`. 
 | `machine.part(name)` | anywhere | A model part's handle, `Part`. An error on a part something else poses: a body's, a gimbal axis's, the rig's, a wiper, the seat's spring part, a `[[key_fob]]` row's part, a recovery point's ring, or the driver's rim or shift lever. A driver's hand's `roller` gives a handle that only `Part:roll` takes. |
 | `Part:roll(share)` | cab | Rolls a driver's hand's `roller` `share` of the way across, -1 to 1, kept until rolled again: the thumb's end crosses toward its stick's `_grip_thumb_roll` mark at 1, back past its rest at -1, and the roller spins as far. An error on any other part. |
 | `Part:turn(a [, b])` | render or cab | Turns the part `a` degrees about the way to its `<part>_axis` part and `b` about its `<part>_axis2`, kept until turned again. A part with no `_axis` part turns about its own up; `b` is ignored without an `_axis2`. The cab script turns only parts `[model] inside` names, the render script only parts it does not; a turn on the other side's part is an error, and so is a turn on a driver's hand's `roller`. The driver's hands and feet follow the parts they hold. |
+| `Part:spin(a, axis)` | render or cab | Turns the part `a` degrees about the vector `axis` in its parent's frame, at its origin, kept until spun again, in place of `Part:turn`: a part whose model has no `<part>_axis` part, such as a crusher's swing jaw about its shaft. The same parts as `Part:turn`, on the same side of the cab. |
+| `Part:slide(by)` | render or cab | Moves the part by the vector `by`, metres in its parent's frame, each axis within 10 m, kept until slid again, over any turn: a hopper's shake. The same parts as `Part:turn`. |
 | `machine.hands()` | cab | The driver's hands, a `Hands` handle, where this game simulates the machine; nil on a game that only watches it, a passenger's, a played recording or a seat the host has not yet handed over. Ask it each tick. |
 | `Hands:lever(name)` | cab | `machine.lever(name)` as the step read it this tick. An error on a press. |
 | `Hands:travel()` | cab | The two track levers the drive was given this tick, -1 to 1, left then right. |
@@ -2423,11 +2738,12 @@ A joint is named by its row's name, or a gimbal's ram axis by `<joint>.<axis>`. 
 
 | Call | Where | Returns |
 |---|---|---|
-| `machine.voice(name)` | anywhere | A voice row's handle, `Voice`, by its `name`: the `[[engine_voice]]` or the `[[klonk]]`. |
-| `Voice:load(share)` | render | The engine voice's heard load, 0 to 1, kept until set again. Never set, or with the render script stopped, it hears its engine's own load. An error on a klonk. |
-| `Voice:hit(hard)` | render | A klonk this tick, 0 to 1, such as a ram stopping: the mixer plays the hardest hit it was given since its last. An error on an engine voice. |
-| `Voice:land(hard)` | render | A landing klonk this tick, 0 to 1: played as a hit, it arms the tool's rattle `rattle_s` later. |
-| `Voice:wiggle(hard)` | render | A pinned klonk's bucket wiggled this tick, 0 to 1, its tilt jerking: the mixer plays the hardest since its last as a wiggle, or a clonk where the klonk has no `wiggles`, the stronger of it and the hits choosing. An error on a klonk that is not `pinned`. |
+| `machine.voice(name)` | anywhere | A voice row's handle, `Voice`, by its `name`: the `[[engine_voice]]`, the `[[klonk]]` or a `[[loop_voice]]`. |
+| `Voice:load(share)` | render | The engine voice's heard load, 0 to 1, kept until set again. Never set, or with the render script stopped, it hears its engine's own load. An error on a klonk or a loop voice. |
+| `Voice:hit(hard)` | render | A klonk this tick, 0 to 1, such as a ram stopping: the mixer plays the hardest hit it was given since its last. An error on an engine voice or a loop voice. |
+| `Voice:land(hard)` | render | A landing klonk this tick, 0 to 1: played as a hit, it arms the tool's rattle `rattle_s` later. An error on any voice but a klonk. |
+| `Voice:wiggle(hard)` | render | A pinned klonk's bucket wiggled this tick, 0 to 1, its tilt jerking: the mixer plays the hardest since its last as a wiggle, or a clonk where the klonk has no `wiggles`, the stronger of it and the hits choosing. An error on any voice but a klonk, and on a klonk that is not `pinned`. |
+| `Voice:play(share)` | render | A loop voice's level, 0 to 1, times its `gain`, kept until set again, eased over 0.3 s. Never set, or with the render script stopped, it is silent. An error on any other voice. |
 
 A contact's table, from `machine.contacts()` and `Body:contacts()`:
 
@@ -2454,7 +2770,7 @@ A name that names nothing, or an argument of the wrong type, is an error. A writ
 
 ### The libraries
 
-The standard libraries are Luau's base, `coroutine`, `table`, `string`, `math`, `utf8`, `bit32`, `buffer` and `vector`, without `table.move`, `getfenv`, `setfenv` and `gcinfo`. There is no `os`, `io`, `debug` or `require`, and the globals and libraries are frozen. `print` writes a line to the game's log, `mod <id>: print: <text>`, its values apart by a space, at most 200 bytes a line and ten lines a second; a byte under 0x20 or 0x7f in the line, a print's or an error's, is written `?`. `math.random` gives the same numbers on every game and every run. `typeof` names a handle's kind: `Ram`, `Axis`, `Grade`, `Body`, `Part`, `Hands` or `Voice`. The example's scripts start with `--!strict`, Luau's strict type checking.
+The standard libraries are Luau's base, `coroutine`, `table`, `string`, `math`, `utf8`, `bit32`, `buffer` and `vector`, without `table.move`, `getfenv`, `setfenv` and `gcinfo`. There is no `os`, `io`, `debug` or `require`, and the globals and libraries are frozen. `print` writes a line to the game's log, `mod <id>: print: <text>`, its values apart by a space, at most 200 bytes a line and ten lines a second; a byte under 0x20 or 0x7f in the line, a print's or an error's, is written `?`. `math.random` gives the same numbers on every game and every run. `typeof` names a handle's kind: `Body`, `Ram`, `Belt`, `Intake`, `Jaw`, `Shaker`, `Value`, `Axis`, `Grade`, `Part`, `Hands` or `Voice`. The example's scripts start with `--!strict`, Luau's strict type checking.
 
 ### Budgets and failures
 
@@ -2462,8 +2778,8 @@ Each call into a script has a budget, counted at every loop and function call an
 
 A script that errors where it does not catch the error, runs past its budget or its time, or reaches its memory is stopped for good on that game, with one line in the log: `mod <id>: script <file> stopped, the machine goes on without it: <reason>`, the reason naming the file and line where it can. A script that catches the budget's error cannot carry on. Each script stops alone, and the machine goes on as its rows make it:
 
-- A stopped step script asks nothing more: each ram takes its row's `ask`, so the machine still drives and works by hand; its set axes keep their last values; the grade hold has no servo.
-- A stopped render script sets nothing more: the engine voice hears its engine's own load and the klonk is silent.
+- A stopped step script asks nothing more: each ram takes its row's `ask`, so the machine still drives and works by hand; its set axes keep their last values; the grade hold has no servo; its belts stop, its intakes, jaw and shakers stop running, its shapes carry nothing, and its `[[value]]`s read 0.
+- A stopped render script sets nothing more: the engine voice hears its engine's own load, and the klonk and the loop voices are silent.
 - A stopped cab script turns no parts.
 
 A stopped script runs afresh when the machine is built again, as when the site is loaded again, and on another player's game that takes the machine over.
@@ -2584,7 +2900,7 @@ A rig file with belt shoes has a `[path]` and at least one shoe; one without a `
 
 ## Sounds
 
-A sound is a `.wav` file: uncompressed 16-bit PCM in one channel (mono), at a sample rate of 8000 to 96000 Hz, between 0.05 and 30 seconds long, and at most 4 MB. The game plays it at 48000 Hz, resampling it from its own rate. An item's voice rows may name at most 64 files, each counted once however many rows name it, and at most 16 MB together. A loop, an engine sample or a track bed, should run round with no seam: its end flows into its start.
+A sound is a `.wav` file: uncompressed 16-bit PCM in one channel (mono), at a sample rate of 8000 to 96000 Hz, between 0.05 and 60 seconds long, and at most 4 MB, which at 48000 Hz is 43.7 s, so a longer sound is recorded at a lower rate. The game plays it at 48000 Hz, resampling it from its own rate. An item's voice rows may name at most 64 files, each counted once however many rows name it, and at most 16 MB together. A loop, an engine sample or a track bed, should run round with no seam: its end flows into its start.
 
 ## Pictures
 
@@ -2592,7 +2908,7 @@ The game takes its own picture of every item: your item alone on flat sand at no
 
 ## Limits and troubleshooting
 
-A refused mod's line is on the Mods page and in the log. It names the file and the key. The ones you are most likely to meet:
+A refused mod's line is on the Mods page and in the log. It names the file and the key. An inactive mod's line is there too; it is no fault of the mod. The ones you are most likely to meet:
 
 | The line says | It means |
 |---|---|
@@ -2602,20 +2918,49 @@ A refused mod's line is on the Mods page and in the log. It names the file and t
 | `[[body]] 'hull' mass is missing` | A required key is not there. |
 | `[[track_pair]] 'tracks' radius = 3 is outside 0.05..1.5` | A number out of its range. |
 | `mod id 'crawler_dozer' is taken: the folder ... has a mod of that id and was read first` | Two mods share an id; the one in the folder named was read first and won. The same for an item id. |
+| `needs a newer game: made for build 20263561405, this game is build 20263512248` | Inactive: a preview made on a newer game build. Update the game, or switch to the Steam branch the author made it on; meanwhile your game uses the author's own item if you subscribe to it. In your own mods folder, take `needs_build` out of `mod.toml`. |
+| `replaced by version 4, Workshop item 3389021877` | Inactive: you subscribe to two Workshop items of one mod id, such as an author's own item and its preview, and the one named, a higher `version`, is used. Nothing to do; unsubscribe from the one you do not want. If the item named is refused, nothing of the mod loads: unsubscribe from that item, usually the preview, and press RELOAD. |
+| `the same version 3 as Workshop item 3389021877` | Inactive: two Workshop items of one mod id have the same `version`, and the one named is used: the one without a preview's `needs_build`, or with the lower, else the one read first. So once you publish your mod's own item at the preview's version, its subscribers play your own item. Otherwise, if you are the author, raise `version` in the item that should win, a preview's above the mod's own item's. If the item named is refused, unsubscribe from it and press RELOAD. |
 | `mod.toml: item id 'dozer' is the game's own` | Pick another item id. |
 | `needs the mod 'crawler_dozer', which is not loaded` | A `[[requires]]` row names a mod that is not installed or was refused itself; install it or see its own line. |
 | `needs the mod 'crawler_dozer', which is switched off` | Switch that mod on again on the Mods page. |
 | `needs version 2 of the mod 'crawler_dozer', this one is 1` | The installed copy is older than `min_version`; update it. |
 | `publish the mod 'crawler_dozer' first, or subscribe to it` | Beside PUBLISH: a mod this one requires is no Workshop item yet. |
+| `the mod 'crawler_dozer' is loaded from its preview: unsubscribe from the preview, or publish this as a preview too` | Beside PUBLISH or UPDATE WORKSHOP: a mod this one requires is loaded from its author's preview item, which players on an older game cannot use. Unsubscribe from that preview so its own item is loaded, or publish this mod as a preview. |
+| `raise version in mod.toml above 3, the version of the mod's own item, to publish a preview` | Beside PUBLISH PREVIEW: a preview's `version` must be higher than the last one published to your mod's own item, so players who subscribe to both use the preview. |
 | `[[body]] 'arm' is no [[joint]]'s child: ...` | Every body but the first hangs from a joint. |
 | `[[joint]] 'tilt' parent = 'arm' is neither the root, ... nor the child of a [[joint]] written before this one: ...` | Write the joints in order from the root out. |
+| `[[body]] 'pad' hangs from a posed joint and states mass: a posed part is shapes of 'frame', ...` | A posed part's mass, friction and solver are its carrier's; state them there. |
+| `[[ram]] 'leg_ram' is on posed joint 'leg' and has relief: ...` | A posed joint goes where its ram puts it and gives to nothing; drop the key. |
 | `[[ram]] 'lift_ram' ask = 'blade_lif.value' names no unit: ...` | A signal names a unit row that does not exist. |
 | `[[ram]] 'lift_ram' ask = 'blade_lift.val' names no output of [[control]] 'blade_lift': its outputs are value` | The output's name is wrong; the line lists the right ones. |
 | `[[ram]] 'lift_ram' has an ask and no pump: ...` | A ram is asked through the pump it draws on. |
 | `[[seat]] 'cab' with no [[engine]]: ...` | Every seat has its engine. |
+| `[[engine]] 'engine' has neither a seat nor a run: nothing would start it, ...` | An engine is started by its seat's taking or by its `run` signal, such as a panel switch's value. |
+| `[[engine]] 'engine' has both a seat and a run: ...` | An engine is started from its seat or by a signal, not both: a seated machine's engine is its seat's. |
+| `[[control]] 'lift' is on no [[panel]] of a machine with no [[seat]], [hooks] or [s_pins]: nothing could work it, ...` | On a machine without a seat, put the control on a `[[panel]]`. |
+| `[[panel]] 'box' controls names 'lift', which [[panel]] 'rear' works: ...` | A control is worked from one panel. |
+| `[[panel]] 'box' controls names more than one axis or hold: ...` | The Trailer jack keys work one held control at a panel; put another on a panel of its own. |
+| `[[control]] 'legs' has needs and no [[panel]] works it: ...` | `needs` and `prompts` are a panel control's. |
+| `[[control]] 'legs' needs = 'engine.runing' names no output of [[engine]] 'engine': its outputs are ...` | A condition names a signal, with or without `not ` before it. |
+| `[[control]] 'jack' prompts[0] text must be an array of two lines, an axis's in its ends' order, ...` | An axis's prompt says each end; any other control's says one line. |
 | `[[seat]] 'cab' on a machine with no [[track_pair]], [[wheel_drive]] or [[road_drive]]: ...` | A seat drives its tracks or its wheels. |
+| `[[jaw]] 'rock' onto = 'side' names no [[belt]]: nothing takes what it chews` | A jaw chews onto one of the item's belts. |
 | `[[track_pair]] 'tracks' with no [[hydrostatic_drive]]: ...` | Every track pair has its drive. |
 | `[[joint]] 'blade_mount' axis 'level' is set = true and the item has no [scripts] step: ...` | A set axis stands where the step script sets it. |
+| `[[belt]] 'main' and no [scripts] step: its step script runs it (Belt:run), so nothing would ever start it` | A belt runs at its step script's share. |
+| `[[belt]] 'main' loop = 'side' names no [loop.side] of crusher_rig.toml` | The rig file has no such loop. |
+| `[[belt]] 'main''s [loop.main] has no "drive" support the loop's points run onto the wrap of: ...` | The head pulley is the `"drive"` support, and the loop's points run onto it along the top run. |
+| `[[intake]] 'chamber' has no onto, so nothing takes what it holds: an intake lays onto a belt` | Name the `[[belt]]` it lays on. |
+| `[[intake]] on an item with no [scripts] step: its step script runs it (Intake:run), so nothing would ever start it` | An intake takes at its step script's share. |
+| `[[jaw]] on an item with no [scripts] step: its step script runs it (Jaw:run), so nothing would ever start it` | A jaw works at its step script's share. |
+| `[[shaker]] on an item with no [scripts] step: its step script runs it (Shaker:run), so nothing would ever start it` | A shaker shakes at its step script's share. |
+| `unknown key 'region' in [[jaw]] 'rock'` | Since the shaker came, a jaw has no region and no hop: the box its rocks are kicked in is a `[[shaker]]`'s `at`, `half` and `also`, the kick its `hop_mps`, `hop_s`, `hop_spin` and `hop_in`, and the rock drawn in the jaw its `draw` table's `fixed_top`, `fixed_foot`, `swing_top`, `swing_foot`, `stroke_s`, `parts` and `least_m3`. |
+| `[[value]] 'shaft' on an item with no [scripts] step: its step script sets it (Value:set), so it would stand at 0` | A value is what the step script sets. |
+| `[[body]] 'frame' shape[18] passes grains and has no grains = true: ...` | A box that passes the grains where the machine is simulated rests them on another player's game, so it is one the grains meet. |
+| `[[body]] 'frame' shape[18] radius = 0.04 rounds past the box's least half extent, 0.03 m` | A box's edges round within its thickness. |
+| `[[body]] 'jack' hangs from a posed joint and states gripped: ...` | A posed part is its carrier's body: say it on the carrier. |
+| `[[jaw]] 'rock' draw swing = 'swing_jow' names no part of wheeled_crusher.mesh (its parts: ...)` | The part's name is not in the model. |
 | `crawler_dozer.toml: [[body]] 'hull' part = 'body' names no part of dozer.mesh (its parts: ...)` | The part's name is not in the model; the line lists the model's parts. |
 | `dozer.mesh: not a packed mesh (no DIGM): build it with tools/mod_build.py` | `[model] file` names something that is not a packed model. |
 | `[model.paint] hood names no paint area of dozer.mesh` | No material in the model is named `slot:hood`. |
@@ -2629,14 +2974,17 @@ A script that stops does not refuse the mod: the log has its line, `mod <id>: sc
 
 What is not possible yet:
 
-- One of each: one driver's seat, one engine, one pump, one drive, one select, one grade hold, one hitch, one winch, on the first body, one deck, on its one body, one screen, one driver, one of each voice, and one body with a cut face.
+- One of each: one driver's seat, one engine, one pump, at most 4 panels of 8 controls, 24 toggles on them together, one drive, one select, one grade hold, one hitch, one winch, on the first body, one deck, on its one body, one screen, one driver, one of each voice but up to 4 loop voices, one body with a cut face, at most 2 belts, at most 4 intakes, at most 4 shakers and one jaw.
+- A belt carries loose material alone: a stone on it is a body the belt does not move, and nothing but its container and its intakes lays on it yet. An intake takes loose material alone and lays it on a belt: a stone in its box is a body it leaves, and it has no hold of its own and throws nothing.
 - Tracks come as one pair, the two belts mirrored, on a rigid frame, the game's dozer's, driven by a hydrostatic drive whose range caps the levers' stroke; there are no sprung track stations. Wheels come in mirrored pairs on rigid axles or walking beams, sprung as the game's wheeled machines are. A wheel steers only on a road drive's first axle, both of its wheels at one angle, the game's truck's, with no Ackermann; any other wheeled machine steers by an articulation. A road drive's axles are the machine's first wheels, and its steer is the input's or a signal's, never a ram's or a script's.
 - A gimbal's ram axes and an articulation stand at 0 at rest, the pose the file draws; only a hinge or a slider takes a start.
+- A posed part is a shape of its carrier and nothing else: no joint the physics works hangs from it, and its contacts read as its carrier's.
 - A passenger seat faces the item's forward on its body, and rides as a drawn figure only: it has no controls, and a passenger cannot drive, work or brake the machine.
-- A machine without a seat is not offered at the station but as an attachment, with `[hooks]` or `[s_pins]`, or as a trailer, with a `[drawbar]`. Nothing carries a mod machine that has no seat, and nothing tows one but by its `[drawbar]`.
-- A trailer has no seat, engine, pump, lamps or sounds of its own, and a `[[hitch]]`'s `takes` cannot keep a mod's trailer off its pin.
+- A machine without a seat is not offered at the station but as an attachment, with `[hooks]` or `[s_pins]`, or as a trailer, with a `[tow_eye]`. Nothing carries a mod machine that has no seat, and nothing tows one but by its `[tow_eye]`.
+- A trailer has no seat of its own, and a `[[hitch]]`'s `takes`, which its `like` is asked against, keeps it off neither that pin's Hitch nor the game's machines' pins: it decides what the station shows and what a site may start coupled, as for the game's trailers. A trailer's jack is its own rows and starts at its slider's `start` however the trailer is built: built coupled on a pin, the example's script winds it home over its first three seconds. A machine without a seat is heard by its voice rows as a seated one is; one with none, as the example trailer, is silent.
 - No textures: a model's colours are vertex colours under the game's material slots and the paint colours.
-- A script's own values are neither saved nor seen by other players, nor by the item's other scripts: a load or a join starts the scripts again, a hand-over the step script.
+- A script's own variables are neither saved nor seen by other players, nor by the item's other scripts: a load or a join starts the scripts again, a hand-over the step script. A `[[value]]` is how a script's state is saved, sent to other players and shared with the item's other scripts.
 - A script reads its own machine alone and cannot push its bodies: what moves the machine is its rams, tracks and the physics.
+- A condition reads one signal against 0.5; a prompt's text is the mod's own English, which the game's languages translate only where its catalogue holds the same words. A toggle starts off, and nothing but a player's Use or ask or the step script's `machine.latch` latches one.
 - A mod you got from a host is used in that game only and is not added to your mods.
 - Mods are read when the game starts and again by RELOAD on the Mods page, never while a site is open.
