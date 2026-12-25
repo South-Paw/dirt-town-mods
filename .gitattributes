@@ -1,0 +1,18 @@
+# Text is stored and checked out with LF on every platform.
+* text=auto eol=lf
+
+# The game compares mods file for file in multiplayer: keep mod files byte for byte as committed.
+mods/** -text
+*.toml diff
+*.luau diff
+
+# cmd.exe misreads labels and multi-line blocks in batch files with LF endings.
+*.bat text eol=crlf
+*.cmd text eol=crlf
+
+*.mesh binary
+*.coarse binary
+*.glb binary
+*.wav binary
+*.jpg binary
+*.png binary
