@@ -1,0 +1,27 @@
+*Dirt bike*
+
+* Whips are reworked. In the air, Lean sideways rolls the bike with the rider leading it and turning it about his hips, and a lean back or forward carries. Before, the bike rolled on its own under the rider.
+* On a gamepad the right stick leans the bike in the air. On the ground it is still the camera.
+* Steer does nothing in the air.
+* Landings keep their speed: the clutch is in through a landing, and a landing up to 40 degrees crossed is brought round to the bike's travel. Before, a crossed landing threw the rider.
+* A wheelie is held by the stick.
+* Respawn works on every wheeled machine. Before, some had no Respawn.
+
+*Forward station*
+
+* A respawn always lands you beside the forward station. Before, a station that was tipped over or had no clear spot beside it sent you back to the site's start, and a station being towed is now let go for it.
+
+*Controls*
+
+* PlayStation gamepads show their own button markings, cross, circle, square and triangle. Before, they showed the A, B, X and Y of other pads.
+* On a gamepad, a question slip prints the action wheel's button once, before both answers. Before, it printed it in front of each.
+* The grade sticks' card in your hand is a narrow see-through white one showing only the mode and the group's colour.
+
+*Mods*
+
+* New: a roller can be made as a mod. A wheel can be a drum with a tread, an exciter vibrates it, and scripts can nudge a body and press and show a part.
+* The example mods zip now holds ten: drum_roller, the game's single-drum roller restated as a mod, is new, and the manual covers the new rows.
+
+*Multiplayer*
+
+* Everyone in a session needs this build: it does not join the default branch's build or the staging5 build before it. Saves go both ways.
